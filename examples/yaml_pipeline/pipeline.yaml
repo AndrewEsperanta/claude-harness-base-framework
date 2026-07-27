@@ -1,0 +1,62 @@
+pipeline:
+  name: "full-featured-pipeline"
+  concurrency: 4
+  output_dir: "output/results"
+
+  # Global variables available to all stage templates
+  vars:
+    PROJECT_ROOT: "/path/to/project"
+    MAX_FIX_LOOPS: "3"
+    MODEL: "claude-sonnet-4-20250514"
+
+  # Executor configuration
+  # Options: "claude-code", "claude-api", "dry-run", or "module.path.ClassName"
+  executor:
+    type: claude-code
+    project_dir: "."
+    claude_binary: "claude"
+    model: "sonnet"
+    bare: true
+    dangerously_skip_permissions: true
+    effort: "high"
+    additional_dirs:
+      - "/data/shared"
+
+  # To use the API executor instead, replace the executor block above with:
+  # executor:
+  #   type: claude-api
+  #   model: "claude-sonnet-4-20250514"
+  #   max_tokens: 16384
+
+  # Stage definitions (executed in order)
+  stages:
+    - name: plan
+      system_prompt: prompts/plan_system.md
+      turn_prompt: prompts/plan_turn.md
+      expected_artifacts:
+        - plan.json
+      template_vars:
+        TASK_TYPE: "architecture"
+
+    - name: implement
+      system_prompt: prompts/implement_system.md
+      turn_prompt: prompts/implement_turn.md
+      expected_artifacts:
+        - main.py
+        - requirements.txt
+      template_vars:
+        LANGUAGE: "python"
+        STYLE_GUIDE: "pep8"
+
+    - name: test
+      turn_prompt: prompts/test_turn.md
+      expected_artifacts:
+        - test_results.json
+      template_vars:
+        COVERAGE_THRESHOLD: "80"
+
+    - name: review
+      turn_prompt: prompts/review_turn.md
+      expected_artifacts: []
+      template_vars:
+        REVIEW_DEPTH: "thorough"

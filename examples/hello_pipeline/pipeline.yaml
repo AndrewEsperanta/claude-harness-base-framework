@@ -1,0 +1,32 @@
+pipeline:
+  name: "hello-pipeline"
+  concurrency: 2
+  output_dir: "output/cases"
+
+  executor:
+    type: claude-code
+    project_dir: "."
+    model: sonnet
+    bare: true
+    dangerously_skip_permissions: true
+
+  vars:
+    PROJECT_NAME: "Hello Pipeline"
+    MAX_FIX_LOOPS: "3"
+
+  stages:
+    - name: analyze
+      system_prompt: prompts/stage1_system.md
+      turn_prompt: prompts/stage1_turn.md
+      expected_artifacts:
+        - analysis.json
+      template_vars:
+        TASK: "Analyze the input and produce a structured JSON summary"
+
+    - name: generate
+      system_prompt: prompts/stage2_system.md
+      turn_prompt: prompts/stage2_turn.md
+      expected_artifacts:
+        - output.py
+      template_vars:
+        TASK: "Generate Python code based on the analysis"
