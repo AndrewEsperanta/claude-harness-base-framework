@@ -1,0 +1,20 @@
+World Title: Abyssal Dominion
+
+World Overview:
+When the surface world was consumed by an endless winter brought on by volcanic ash clouds, humanity fled downward — into the ocean trenches. The civilization of Bathyria now thrives in pressurized brass habitats clustered around geothermal vents on the ocean floor. Superheated water drives their turbines, and copper-alloy machinery keeps the crushing depths at bay. But resources are finite. Three city-states — the Forgekeep, the Deepwell Commune, and the Iron Monarchy — wage constant cold war over vent territory. Worse, the deeper trenches hold ruins of something that was here before humanity arrived: ancient structures of impossible metal that pulse with heat and seem to respond to the machines built near them. The player is a Pressurenaught, a deep-sea explorer in a custom diving rig, hired to survey new vents but quickly entangled in political conspiracy and eldritch discovery.
+
+Major Landmark Regions:
+
+1. The Forgekeep — A fortress-factory city built directly over the largest geothermal vent cluster. Its forges never cool, producing the alloys that keep all of Bathyria alive.
+
+2. The Deepwell Commune — A socialist collective of interconnected bubble-habitats, governed by council vote. Idealistic but desperate, they experiment with dangerous bio-mechanical hybrids.
+
+3. Iron Monarchy Spire — A single towering structure rising from the trench floor, ruled by a dynasty that claims divine mandate from the deep. Its upper levels breach into warmer shallows.
+
+4. The Brine Wastes — Expanses of hypersaline dead zones between the city-states, patrolled by mechanical leviathans. Wrecked submarines and abandoned outposts dot the landscape.
+
+5. The Precursor Ruins — Ancient structures of unknown origin embedded in the trench walls. Their metal resists all analysis and radiates heat. Proximity causes hallucinations and machinery to behave erratically.
+
+6. The Thermal Gardens — Cultivated zones around mild vents where engineered kelp forests and crustacean farms provide food. Sabotage of these gardens is an act of war.
+
+7. The Crush Line — The depth beyond which standard brass hulls fail. Only experimental rigs can survive here, where the deepest ruins and richest mineral veins await.

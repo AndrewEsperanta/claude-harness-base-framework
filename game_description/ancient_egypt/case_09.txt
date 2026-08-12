@@ -1,0 +1,20 @@
+WORLD TITLE: The Thousand-Year Tomb
+
+OVERVIEW:
+The entire world is a tomb. A thousand years ago, the mad Pharaoh Khufu the Second entombed all of Egypt — every city, every field, every mountain — beneath a colossal stone ceiling, sealing his people inside as an offering to the gods of death. Generations have lived and died within this enclosed world, never seeing the sky. Society has stratified vertically: the elite dwell in the upper chambers near the ceiling where air is freshest, while the destitute are pushed downward into flooded, suffocating depths. Ancient mechanisms — traps, guardians, and sealed doors — still function throughout the mega-structure, and entire regions remain unexplored. Recently, earthquakes have cracked the ceiling in places, letting in shafts of blinding, unfamiliar light. The player is a "deep-diver" — an explorer from the lower levels — who discovers a passage leading outside and must decide whether to free their people or seize the power that knowledge brings.
+
+MAJOR REGIONS:
+
+1. The Upper Galleries — Palatial chambers near the ceiling where noble families rule. Air vents and light-crystals make life comfortable here, and the aristocracy maintains that the ceiling IS the sky, suppressing talk of an outside.
+
+2. The Market Shafts — Vertical bazaars built into enormous ventilation columns. Traders rappel between levels, hawking goods carried upward from the depths. Pickpockets and assassins lurk on every ledge.
+
+3. The Flooded Depths — The lowest levels where groundwater has seeped in over centuries. Amphibious communities live on rafts and platforms, farming blind fish and luminescent algae in the dark waters.
+
+4. The Trap Corridors — Regions where ancient mechanisms still activate. Blade walls, flooding chambers, and collapsing floors protect sealed treasure vaults and forbidden knowledge caches left by the mad Pharaoh.
+
+5. The Crack Lands — Areas where the ceiling has fractured, letting in columns of devastating sunlight. People here are blinded and sunburnt, but worship the light as divine. Strange plants grow in these shafts for the first time in a millennium.
+
+6. The Hieroglyph Walls — Massive carved surfaces that record the history of the entombment. Scholars spend lifetimes deciphering them, and some passages contain instructions for mechanisms that could open — or permanently seal — the tomb.
+
+7. The Guardian Halls — Chambers where colossal stone automatons patrol endlessly, maintaining the tomb's integrity. They repair cracks, seal breaches, and destroy anyone attempting to reach the ceiling's weak points.

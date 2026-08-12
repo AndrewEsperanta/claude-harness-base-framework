@@ -1,0 +1,20 @@
+World Title: The Smog Eternal
+
+World Overview:
+The megacity of Industria spans an entire continent — a single unbroken urban sprawl of factories, tenements, and smoke. It has grown for three hundred years without pause, consuming forests and mountains to feed its furnaces. The sky has not been seen in living memory; a permanent canopy of industrial smog blocks all sunlight. Society is stratified by altitude: the wealthy live in the Upper Tiers where filtered air is pumped through crystal pipes, while the masses toil in the Lowersmog where visibility is measured in meters and lung-rot is universal. But something is changing: plants are growing in the deepest smog layers — impossible plants that feed on pollution and glow with inner light. A new faction, the Verdant Engineers, believes these plants can be cultivated to cleanse the world. The Furnace Barons will kill to stop them, because clean air would reveal what they have built in the hidden sky above the smog. The player is a Smogrunner, a courier who navigates all tiers, drawn into the conspiracy by a delivery gone wrong.
+
+Major Landmark Regions:
+
+1. The Upper Tiers — Pristine elevated platforms where the elite breathe filtered air and live in art-nouveau mansions. Crystal pipes carry purified atmosphere, and private steam-lifts prevent unwanted visitors.
+
+2. The Lowersmog — The ground level, permanently dark and choked with toxic fumes. Millions live here in cramped tenements, navigating by gaslight and sound. Lung-rot clinics operate on every corner.
+
+3. The Furnace District — The industrial heart, where continent-sized factories operate ceaselessly. Workers are essentially indentured, and the heat is so intense that buildings must be cooled by river-water channels.
+
+4. The Verdant Depths — Newly discovered zones where pollution-eating bioluminescent plants have taken root. The air here is paradoxically cleaner than anywhere else, and the plants seem to grow with purpose.
+
+5. The Pipe Warrens — The maintenance infrastructure between tiers: miles of air-filtration pipes, steam conduits, and cable systems. Home to smugglers, exiles, and things that have adapted to live in the walls.
+
+6. The Sky Above — What lies above the smog canopy, accessible only to those who can reach the highest points. The Furnace Barons have built something up there that they do not want the world to see.
+
+7. The Exhaust Sea — The continental edge where all of Industria's waste flows outward: a toxic ocean of chemical runoff and metallic sludge. Mutated ecosystems thrive in its shallows.

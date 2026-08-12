@@ -1,0 +1,22 @@
+WORLD TITLE: The Pharaoh's Last Breath
+
+OVERVIEW:
+The great Pharaoh Amenhotep the Undying has ruled for three thousand years through forbidden rituals that bound his soul to the mortal plane. When an assassin's cursed blade finally severed that bond, his death tore open the gates of the Duat. The underworld now floods into the living world — rivers of the dead flow upward through cracks in the earth, and judgment halls manifest in the desert sky. The twelve hours of the night, once traversed only by the dead, now overlap with waking reality. Demons and lost souls roam freely. The player is a tomb guardian who was bound to protect the Pharaoh in death, now released from that oath and seeking to seal the breach before both worlds are consumed.
+
+MAJOR REGIONS:
+
+1. Thebes of the Dying — The capital city in chaos. The palace crumbles as underworld vines of black stone grow through its foundations. Citizens desperately perform funerary rites on the living to protect them.
+
+2. The Inverted Necropolis — The Valley of the Kings has turned inside out. Tombs now open downward into vast underworld caverns, and the treasures buried with the dead have animated into guardian constructs.
+
+3. The River of Night — A shadow-Nile that flows in reverse, carrying ghost barges filled with confused souls who don't know they're dead. Its banks shift between desert and fields of black reeds.
+
+4. The Hall of Two Truths — Ma'at's judgment hall has materialized as a massive floating structure. Here the living are weighed alongside the dead, and those found wanting are devoured on the spot.
+
+5. The Twelve Gates — A series of fortified passages representing the hours of the night. Each gate is guarded by a different serpent deity and contains a fragment of the ritual needed to reseal the Duat.
+
+6. The Scarab Catacombs — Endless tunnels beneath the desert where massive scarab beetles — sacred undertakers — drag the bodies of those killed by the breach into cocoons of black resin.
+
+7. The Obelisk Fields — A plain where thousands of obelisks have erupted from the ground, each one a soul anchor preventing a specific spirit from returning to the underworld. Destroying them frees the spirit but strengthens the breach.
+
+8. The Throne of Absence — The Pharaoh's final resting place, now a vortex where reality is thinnest. His mummified body still sits on the throne, and his fragmented soul speaks in riddles from beyond.

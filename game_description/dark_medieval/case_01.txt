@@ -1,0 +1,20 @@
+WORLD: THE ASHEN COVENANT
+
+OVERVIEW:
+A once-prosperous kingdom now chokes beneath an unending plague known as the Grey Rot. The Church of the Eternal Flame, originally a benevolent order, has seized absolute power under the pretense of divine purification. They burn entire villages suspected of harboring infection, brand the sick as sinners, and execute anyone who questions their doctrine. Beneath the theocracy's iron grip, a network of heretical physicians and exiled scholars seeks a true cure hidden in forbidden alchemical texts. The player is a Branded — one marked for execution who escaped the pyres — navigating a world where faith has become tyranny and salvation demands heresy.
+
+MAJOR REGIONS:
+
+1. The Cindered Parishes — The kingdom's heartland, dotted with burned-out villages and roaming Inquisitor patrols. Ash drifts like snow through abandoned streets.
+
+2. Cathedral Invictus — The towering seat of the Church's power, a fortress-cathedral built atop ancient catacombs. Its bells never cease tolling, drowning out the screams below.
+
+3. The Quarantine Hollows — Vast underground caverns where the infected are sealed away to die. A sprawling network of misery where desperate communities have formed in the dark.
+
+4. Blackmoor Marshes — Fog-choked wetlands where heretical alchemists hide their laboratories among rotting trees and half-sunken ruins.
+
+5. The Charnel Fields — Endless plains of mass graves where the Church dumps its victims. The dead do not rest easily here, and something stirs beneath the mounds.
+
+6. Thornwall Bastion — The last secular fortress, held by a dwindling order of knights who refuse the Church's authority but cannot escape the plague's reach.
+
+7. The Lambent Undercroft — A hidden library beneath a destroyed university, containing pre-plague knowledge and the key to understanding the Rot's true, unnatural origin.

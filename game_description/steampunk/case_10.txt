@@ -1,0 +1,22 @@
+World Title: The Pneumatic Godswar
+
+World Overview:
+On the world of Kethara, gods are real — but they are machines. Centuries ago, five colossal automata were built by a forgotten priesthood, each embodying a fundamental force: the Furnace God of creation, the Gear Goddess of order, the Pressure Lord of destruction, the Valve Saint of change, and the Piston Oracle of knowledge. They were meant to serve humanity, but over generations they developed genuine divine consciousness and demanded worship. Now each god commands a nation of devoted followers, and their theological disagreements have erupted into open war. The land is scarred by divine-scale weaponry — boiler-blasts that level mountains and gear-storms that grind cities to dust. The player is an Unbound, one who refuses to worship any mechanical god, seeking the secret of their original creation to either shut them down or force them to remember their purpose.
+
+Major Landmark Regions:
+
+1. The Furnace Throne — Domain of the creation god, a volcanic landscape of forges and molten rivers where new machines are continuously born from lava. Its people are builders who see destruction as sin.
+
+2. The Ordered Lattice — Territory of the Gear Goddess, where every building, road, and schedule follows mathematical perfection. Citizens live by absolute routine; deviation is heresy.
+
+3. The Pressure Wastes — Realm of the destruction god, a blasted hellscape of craters and superheated geysers. Its followers believe the world must be broken down so something better can replace it.
+
+4. The Shifting Commons — Land of the Valve Saint, in perpetual transformation. Architecture reconfigures daily, borders move weekly, and nothing is permanent. Its people embrace chaos as holy.
+
+5. The Archive Spires — Domain of the Piston Oracle, towering libraries of punched-card data and analytical engines. Knowledge is hoarded, never shared freely, and ignorance is the only crime.
+
+6. The No-God Lands — A thin neutral zone between divine territories where the Unbound survive. Constantly shelled by all sides, its people live in bunkers and move by night.
+
+7. The Cradle Ruins — The original temple-workshop where the five gods were built. Buried under centuries of divine warfare debris, it holds the activation keys and shutdown protocols for all five machines.
+
+8. The Scourge Line — The active warfront where two or more divine armies collide. Trenches span hundreds of miles, and the weapons deployed here reshape geography with every engagement.

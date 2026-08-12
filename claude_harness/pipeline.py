@@ -175,13 +175,13 @@ class Pipeline:
                     )
 
                     # Execute
-                    if is_first_stage or session_id is None:
+                    if is_first_stage or session_id is None or stage.new_session:
                         returncode, new_session_id = await self.executor.start_session(
                             system_prompt, user_prompt, case_dir, stage.name
                         )
                         if new_session_id:
                             session_id = new_session_id
-                            save_session_id(case_dir, session_id)
+                            save_session_id(case_dir, session_id, key=stage.name)
                     else:
                         if not session_id:
                             error = f"No session_id available for resume at '{stage.name}'"
@@ -346,6 +346,14 @@ class Pipeline:
         # Resolve stages
         stages: list[Stage] = []
         for stage_def in pipeline_config.get("stages", []):
+            json_schemas = None
+            json_schemas_config = stage_def.get("json_schemas")
+            if json_schemas_config:
+                json_schemas = {}
+                for filename, schema_path in json_schemas_config.items():
+                    schema_file = base_dir / schema_path
+                    json_schemas[filename] = json.loads(schema_file.read_text(encoding="utf-8"))
+
             stage = Stage(
                 name=stage_def["name"],
                 turn_prompt=Path(stage_def["turn_prompt"]),
@@ -353,6 +361,8 @@ class Pipeline:
                 expected_artifacts=stage_def.get("expected_artifacts", []),
                 template_vars=stage_def.get("template_vars", {}),
                 system_key=stage_def.get("system_key"),
+                json_schemas=json_schemas,
+                new_session=stage_def.get("new_session", False),
             )
             stages.append(stage)
 

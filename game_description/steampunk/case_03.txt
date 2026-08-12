@@ -1,0 +1,20 @@
+World Title: Soulspring — The Clockwork Resurrection
+
+World Overview:
+In the Victorian empire of Caelund, a breakthrough in horological engineering revealed that human souls could be captured and housed within precisely-tuned clockwork vessels. Death became optional — for those who could afford it. The wealthy elite transfer their consciousness into ornate mechanical bodies called Eternals, ruling from gilded towers while the flesh-bound masses toil below. But the soul-binding process is imperfect: Eternals slowly lose their humanity, becoming cold and alien. A resistance movement called the Mortal Flame fights to abolish soul-transfer, while a third faction — the Hollow — are failed transfers, neither alive nor dead, who seek to consume other souls to feel whole again. The player is a Soul-Smith, one of the rare artisans who can forge and repair soul-vessels, drawn into a conspiracy that threatens both the living and the undying.
+
+Major Landmark Regions:
+
+1. Caelund Eternal — The upper city of the immortal elite, a district of golden clocktowers and crystal-domed salons where Eternals conduct their centuries-long intrigues.
+
+2. The Undergears — The labyrinthine factory-slums beneath the upper city, where flesh-bound workers manufacture the clockwork bodies they can never afford. Steam vents and grinding machinery fill the air.
+
+3. The Reliquary Vaults — Massive underground warehouses storing thousands of empty soul-vessels awaiting buyers, and confiscated vessels holding imprisoned souls deemed criminal or dangerous.
+
+4. Ashfield Crematoriums — Once places of final rest, now converted to soul-extraction facilities. The resistance has rigged several with explosives.
+
+5. The Hollowed Quarter — An abandoned district claimed by the Hollow, warped by their hunger. Reality frays here as consumed souls bleed their memories into the architecture.
+
+6. Parliament of Eternity — The governing body of Caelund, where Eternals who have lived for centuries debate laws that affect mortals they no longer understand.
+
+7. The Resonance Cathedral — A church dedicated to the "Divine Frequency," where priests claim the ticking of perfect clockwork is the voice of God. Houses the original soul-transfer prototype.

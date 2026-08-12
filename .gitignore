@@ -5,3 +5,13 @@ dist/
 build/
 .venv/
 output/
+
+# Large external dependencies (116GB+)
+libs/
+reference_repo/
+
+# Terrain toolkit large assets (kept for reference if libs/ rule removed)
+# libs/terrain_toolkit/dem_library/**/*.tif
+# libs/terrain_toolkit/terrain_textures/
+# libs/terrain_toolkit/road_textures/
+# libs/terrain_toolkit/vegetation_rocks_3d/

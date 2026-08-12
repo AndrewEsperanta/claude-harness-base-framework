@@ -1,0 +1,22 @@
+WORLD: THE SUNLESS THRONE
+
+OVERVIEW:
+Three generations ago, the Sun King — a mortal sovereign who had bound the sun's essence to his bloodline — was assassinated by the Parliament of Shadows. The sun died with him, plunging the realm into eternal night. Now the world survives by the glow of dying embers: volcanic vents, phosphorescent fungi, and the fading enchantments of sun-forged relics. Nocturnal predators that once hid in caves now rule the open land. Humanity clusters around light sources in ever-shrinking territories, while the Parliament rules from darkness, feeding on the despair they engineered. The player is a Dawnseeker — one of the last who remembers sunlight through inherited memory, driven to reignite what was extinguished.
+
+MAJOR REGIONS:
+
+1. The Ember Holds — Fortified settlements built around volcanic fissures. The heat keeps the dark creatures at bay, but resources dwindle and factional violence grows as populations compress inward.
+
+2. The Lightless Expanse — The open plains and forests, now a pitch-black hunting ground. Travelers navigate by sound and touch, preying and being preyed upon in equal measure.
+
+3. Gloomspire Palace — The former Sun King's seat, now a lightless ruin where his assassination took place. His throne still radiates faint warmth, and loyalists believe his essence can be recovered.
+
+4. The Fungal Depths — Underground caverns illuminated by bioluminescent growth. An entire civilization of surface-refugees has adapted here, but the spores are changing them slowly into something eyeless.
+
+5. Parliament Veils — The shifting headquarters of the Parliament of Shadows, a structure that exists between moments of darkness. Only those who extinguish all light within themselves can perceive its doors.
+
+6. The Molten Liturgy — A volcanic cathedral where a splinter-faith worships fire as the sun's remnant. They perform immolation rites and forge weapons in sacred magma, believing enough burning will summon a new dawn.
+
+7. Dusk Memorial Fields — Vast plains of petrified trees that once basked in sunlight. Their stone canopies still hold traces of solar energy, making them contested territory between factions.
+
+8. The Horizon Scar — The eastern edge of the world where the sun last set. A perpetual amber glow lingers at the skyline — too faint to illuminate, but enough to drive pilgrims mad with hope.

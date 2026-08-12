@@ -1,0 +1,22 @@
+CASE 06: MEMORY MARKET
+
+World Overview:
+In 2175, a breakthrough in neural recording technology made human memories extractable, tradeable, and implantable. Within decades, memory became the world's most valuable commodity — more addictive than any drug, more profitable than any currency. The mega-rich collect lifetimes of experience without living them; the desperate sell their happiest moments to afford rent. Memory theft is the new violent crime, and "blank" victims — people stripped of all memories — wander the streets as hollow shells. Three powers dominate: MemoCorp (the monopoly manufacturer of extraction hardware), the Archivists (a secretive order preserving "true" unedited memories), and the Erasure Syndicate (criminals who weaponize memory deletion for blackmail and assassination). The player is a Memory Detective — someone who can enter implanted memories and detect forgeries — investigating a conspiracy where fabricated memories are being mass-implanted to rewrite history itself.
+
+Major Landmark Regions:
+
+1. The Memory Exchange (Hong Kong) — The world's largest legal memory trading floor. Holographic displays show real-time prices for categories: first love, combat experience, artistic skill, childhood joy. Traders shout bids while armed guards protect vaults of crystallized neural data.
+
+2. Blank Town (Former Kowloon) — A sprawling slum of memory-wiped victims. Thousands of people with no identity, no past, surviving on instinct alone. Aid organizations struggle to help; predators exploit the vulnerable for fresh neural tissue.
+
+3. MemoCorp Spire (Shanghai Pudong) — The obsidian headquarters of the memory monopoly. R&D floors develop next-generation extraction tech while executive suites house the largest private memory collections in existence — centuries of stolen lives.
+
+4. The Deep Archive (Tibetan Plateau) — The Archivists' hidden monastery-bunker, storing unaltered memories from across human history in cryogenic crystal arrays. They believe edited memories are destroying humanity's connection to truth.
+
+5. Dreamfall Dens (Bangkok) — Underground parlors where addicts loop through implanted memories of ecstasy, glory, and love. The most potent memories command prices that drive users to sell their own minds piece by piece.
+
+6. The Fabrication Studio (Undisclosed) — Where the conspiracy originates. A massive neural rendering farm capable of creating synthetic memories indistinguishable from real ones — false histories implanted in millions to reshape political reality.
+
+7. Echo Graveyard (Osaka) — A digital cemetery where the extracted memories of the dead are stored. Families visit to "relive" lost loved ones. But corrupted data creates nightmarish loops, and something in the oldest memories has begun responding to visitors.
+
+8. The Void Room (Geneva) — MemoCorp's most classified facility. A sensory deprivation chamber that can force total memory extraction in minutes. Used officially for "therapy," unofficially for interrogation. The player's own missing memories may have been taken here.

@@ -1,0 +1,22 @@
+Title: The Stolen Sun
+
+World Overview:
+An alien megastructure — a Dyson-like lattice — materialized around the Sun without warning, siphoning its energy and dimming Earth's star to a faint orange ember. Temperatures dropped, photosynthesis collapsed, and global famine followed within months. Humanity did not go extinct thanks to geothermal and nuclear energy, but civilization shattered into isolated enclaves fighting over dwindling resources. The lattice occasionally drops strange crystalline objects to Earth's surface — technology far beyond human understanding. Factions: the Harvesters (groups that collect and reverse-engineer alien crystals for power and weapons), the Sunward Order (a militant faith that believes humanity must destroy the lattice to reclaim their birthright), and the Listeners (who believe the crystals are communication attempts and seek peaceful contact). The core conflict: the lattice is tightening. Each year the Sun grows dimmer. Humanity has perhaps a decade before permanent darkness — unless the alien technology can be understood or the lattice dismantled.
+
+Major Regions:
+
+1. The Twilight Belt — Most of Earth's surface exists in permanent dim twilight, temperatures hovering just above freezing. Cities stand dark and abandoned, slowly being reclaimed by cold-adapted lichens.
+
+2. Reactor Haven — A city built around a cluster of pre-collapse nuclear power plants, one of the few settlements with reliable electricity and heat. Politically neutral but ruthlessly mercantile.
+
+3. Crystal Fall Sites — Impact zones where alien objects have landed, surrounded by strange electromagnetic phenomena. Heavily contested by all factions.
+
+4. The Solar Temples — Mountain observatories repurposed by the Sunward Order as military command centers and places of worship, pointed defiantly at the dimming Sun.
+
+5. The Greenhouse Arks — Massive enclosed agricultural domes lit by nuclear-powered grow lights, producing the majority of remaining food. Their control means political power.
+
+6. The Deep Warrens — Former mining complexes converted into geothermally heated underground cities, warm but claustrophobic, with strict population limits enforced by lottery.
+
+7. The Listener Array — A field of thousands of salvaged satellite dishes aimed at the lattice, where scientists attempt to decode patterns in the crystals' electromagnetic emissions.
+
+8. The Frost Wastes — Regions too far from any heat source, where temperatures have dropped below minus sixty. Frozen solid, but containing preserved pre-collapse resources for those who can survive the cold.

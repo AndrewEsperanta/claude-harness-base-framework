@@ -1,0 +1,22 @@
+TITLE: The Odyssey of Shadows
+
+WORLD OVERVIEW:
+Nyx, the primordial goddess of Night, has drawn a veil of eternal darkness across the world. The sun no longer rises — Helios's chariot lies shattered, and the god himself is missing. In perpetual night, shadow-creatures pour from every dark corner, and humanity clings to dwindling sources of sacred light: enchanted flames, phosphorescent minerals, and the fading auras of minor gods. Some mortals have adapted, gaining shadow-sight, while others have been corrupted into Nightborn — humans fused with darkness who serve Nyx's will. The Olympians are weakened; their power waxes with worship, and worship fades when mortals cannot see their temples. The player is a Dawnseeker, carrying a shard of Helios's broken sun-crown, the last ember of true daylight. They must cross a world of darkness to find Helios, reforge the sun, and push back the Night — or learn to negotiate with Nyx, who claims the darkness is not punishment but protection from something that hunts in the light.
+
+MAJOR REGIONS:
+
+1. The Sunless Agora — A once-grand city adapted to eternal night. Bioluminescent gardens light narrow streets, shadow markets trade in light-crystals, and paranoia rules as anyone could be Nightborn.
+
+2. The Chariot Graveyard — The crash site of Helios's sun-chariot in a scorched desert. The wreckage still glows faintly, attracting both pilgrims seeking warmth and predators hunting by heat.
+
+3. The Phosphor Mines — Deep underground caverns where mortals harvest glowing minerals. The mines are the world's primary light source, making them strategically vital and constantly contested.
+
+4. Nyx's Canopy — The living ceiling of darkness that covers the sky. At high mountain peaks, one can almost touch it — a writhing membrane of shadow that births new horrors and occasionally parts to reveal terrifying glimpses of what lies beyond.
+
+5. The Lighthouse Bastion — A coastal fortress built around an ancient beacon that still burns with divine fire. The last organized military force holds here, but the flame requires sacrifices to maintain.
+
+6. The Blind Forest — A woodland where darkness is absolute. Inhabitants have evolved echolocation and tremorsense. Strange civilizations of eyeless beings dwell here, neither hostile nor friendly until provoked.
+
+7. The Helios Trail — Fragments of the sun-god's path after his chariot fell — drops of divine ichor that glow gold, leading across the world like a breadcrumb trail into the deepest reaches of Nyx's domain.
+
+8. The Corona Throne — At the world's edge, where Helios is imprisoned in a cage of condensed darkness. Nyx guards him not with malice but with urgency — for his light, she claims, was the only thing keeping the Outer Dark from noticing the world.

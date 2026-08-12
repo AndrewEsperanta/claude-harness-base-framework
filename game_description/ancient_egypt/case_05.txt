@@ -1,0 +1,20 @@
+WORLD TITLE: The Eternal Sandstorm
+
+OVERVIEW:
+A cataclysmic ritual gone wrong has summoned an endless sandstorm that now engulfs the entire known world. The sun has not been seen in forty years. Civilization survives in pockets — buried cities, canyon shelters, and structures reinforced with magical wards against the scouring winds. The storm is not natural; it is alive, an incarnation of the chaos god Apep given atmospheric form. Within the storm roam sand-wraiths — people consumed by the winds and transformed into hollow predators. The few remaining settlements are connected by underground tunnel networks and the courage of storm-runners who brave the surface. The player is a storm-born — someone birthed during the cataclysm who can see through the sand and survive briefly on the surface without protection. They seek the eye of the storm, where legend says the ritual can be reversed.
+
+MAJOR REGIONS:
+
+1. The Buried Capital of Waset — The great city has been entombed under dunes. Its inhabitants live in excavated chambers, constantly digging upward as sand fills from above. Light comes only from bioluminescent fungi cultivated in desperation.
+
+2. The Canyon Kingdoms — A network of deep gorges where the wind passes overhead. Rope bridges and carved cliff-dwellings house rival kingdoms who war over tunnel access and fungal farms.
+
+3. The Storm Surface — The open desert above, a howling hellscape of zero visibility and razor sand. Ancient monuments protrude like islands, and sand-wraiths hunt anything with warmth.
+
+4. The Glass Tunnels — Where lightning strikes the sand repeatedly, natural glass tubes form. Storm-runners use these as sheltered highways, though they shatter without warning.
+
+5. The Wraith Hollows — Regions where sand-wraiths congregate in eerie stillness, building crude mimicries of the cities they once inhabited. Something drives them to remember.
+
+6. The Buried Fleet — An ancient naval armada preserved perfectly under the sand. These massive wooden ships have been converted into mobile settlements that "sail" through the dunes using enchanted rigging.
+
+7. The Eye of Apep — The calm center of the eternal storm, a perfectly still column of air miles wide. At its heart floats the shattered remains of the temple where the ritual failed, suspended by chaotic energy.

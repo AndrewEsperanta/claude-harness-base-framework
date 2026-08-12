@@ -1,0 +1,22 @@
+CASE 03: TIDEBORN
+
+World Overview:
+Rising seas swallowed the world's coastlines by 2140. What remains of civilization clusters around corporate arcologies — sealed mega-towers rising from the floodwaters — and the lawless flotilla settlements drifting between them. The megacorps control desalination, vertical farming, and the only remaining satellite uplinks, making them absolute rulers of survival itself. Below the waterline, drowned cities have become scavenger territories where dive-gangs in pressure suits strip old-world tech from submerged ruins. A mysterious signal from the deep ocean — dubbed "The Pulse" — has begun mutating sea life and anyone exposed to contaminated water, granting strange bio-electric abilities at the cost of progressive dehumanization. The player is a freelance salvager caught between corporate interests, flotilla rebellion, and the growing cult that worships The Pulse as evolution.
+
+Major Landmark Regions:
+
+1. Arcology Pacifica — A gleaming corporate tower-city rising 800 meters above sea level. Its lower docking rings serve as trade ports; upper floors are executive paradises. Security is lethal and automated.
+
+2. The Flotilla Republic — A nation of lashed-together ships, platforms, and repurposed oil rigs drifting across the Pacific. Governed by a chaotic council of captains, it serves as a haven for pirates and refugees alike.
+
+3. Submerged Shanghai — The drowned financial district, now an underwater labyrinth of shattered skyscrapers. Dive-gangs harvest pre-flood server cores and luxury goods from the silt. Pressure kills the careless.
+
+4. The Kelp Curtain — A massive bio-engineered kelp forest deployed by Arcology Pacifica as a natural barrier. Within it, Pulse-mutated creatures nest. Smugglers know hidden paths through, but the routes shift.
+
+5. Rig Citadel — A decommissioned deep-sea drilling platform converted into a black-market weapons foundry and fighting arena. Warlords auction salvaged military hardware to the highest bidder.
+
+6. The Abyssal Vent (Mariana Zone) — Source of The Pulse. A geothermal fissure surrounded by impossible bioluminescent ecosystems. Those who descend too deep return changed — or don't return at all.
+
+7. Tidewall Breach (Former Los Angeles) — A failed seawall project, half-submerged, now a contested no-man's-land between two rival arcologies. Running battles occur along its crumbling concrete spine.
+
+8. The Coral Shrine — An underwater temple built by Pulse cultists from living coral and salvaged circuitry. They perform rituals to accelerate their mutation, believing transcendence lies beneath the waves.

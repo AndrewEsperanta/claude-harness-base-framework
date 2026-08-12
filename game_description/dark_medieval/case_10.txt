@@ -1,0 +1,22 @@
+WORLD: THE INHERITORS' WAR
+
+OVERVIEW:
+The world ended once already. A thousand years ago, the Precursors — a civilization of sorcerer-kings — waged a war so devastating that reality itself cracked. They are gone now, but their weapons remain: autonomous siege-engines that still patrol ancient battlefields, cursed territories where their spells loop eternally, and vaults of power that open on schedules no living person understands. The current inhabitants are descendants of slaves and refugees who survived in the margins. They have built new kingdoms in the ruins, but their civilizations are shaped entirely by proximity to Precursor remnants. Some nations worship the relics, others fear them, and a growing faction seeks to reactivate the old weapons to settle modern disputes — not understanding that the original war never truly ended. The player is a Delver — a specialist in navigating Precursor ruins, hired by all sides but loyal to none, gradually discovering that the Precursors did not die but transcended into something that still watches.
+
+MAJOR REGIONS:
+
+1. The Scar Meridian — A continent-spanning trench of vitrified earth where the Precursors' final spell was cast. Nothing grows here. The glass surface reflects not the current sky but the sky of a thousand years ago, burning.
+
+2. The Automaton Fields — Plains patrolled by Precursor war-constructs still executing thousand-year-old orders. They attack anything that matches enemy signatures from a war long over — and their pattern-recognition has degraded into near-random violence.
+
+3. Relic Cities — Modern civilizations built around functioning Precursor infrastructure they cannot comprehend. Aqueducts that carry something other than water. Heating systems powered by trapped elementals. Citizens live in comfort atop mechanisms that could annihilate them without warning.
+
+4. The Spell Loops — Territories where Precursor battle-magic cycles endlessly. Firestorms that reignite every dawn. Gravity reversals on precise schedules. Armies of summoned creatures that dissolve and re-form hourly. Settlers have learned to live around the patterns.
+
+5. Vault Territories — Regions dominated by sealed Precursor armories that open unpredictably. When a vault opens, it triggers a gold-rush of armed factions converging to claim its contents. Wars have started over single vault cycles.
+
+6. The Transcendence Crater — The site where the Precursor ruling council performed their final act. Pilgrims who enter report visions of beings that are no longer human offering bargains from beyond physical existence. Most who accept are never seen again.
+
+7. The Blank Zones — Areas where Precursor weapons erased reality itself. Not ruins — absence. Space folds wrong here, distances lie, and those who enter too deeply find themselves in places that should not exist according to any known geography.
+
+8. Memorial Keeps — Fortresses built by the first post-Precursor generations, containing records of what happened. Each keep tells a different version of events. Someone — or something — has been editing history.

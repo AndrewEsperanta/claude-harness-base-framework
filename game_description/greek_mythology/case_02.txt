@@ -1,0 +1,22 @@
+TITLE: The Godbound Isles
+
+WORLD OVERVIEW:
+The Mediterranean has fractured into a vast archipelago where reality bends to divine will. Each major island is claimed by a different Olympian god, reshaped entirely in their image — Ares's island is a perpetual battlefield, Aphrodite's a realm of dangerous beauty and illusion. The seas between are lawless, plagued by monsters and pirate fleets sworn to no god. A prophecy declares that whoever unites all islands under one banner will ascend to become the new King of Gods. The player is a demigod castaway, shipwrecked with no memory, who must navigate divine politics, earn or steal each god's favor, and ultimately choose whether to unite the islands through diplomacy, conquest, or betrayal.
+
+MAJOR REGIONS:
+
+1. The Isle of Ares — A blood-soaked volcanic island in perpetual war. Rival war-clans clash endlessly in arenas and open battlefields, and the god rewards only the strongest.
+
+2. Aphrodite's Veil — An island of intoxicating beauty where nothing is as it seems. Enchanted gardens mask deadly traps, and visitors often forget why they came.
+
+3. The Forgelands of Hephaestus — A mechanical island of grinding gears and molten rivers. Automatons serve as both workers and guardians of legendary weapon blueprints.
+
+4. Poseidon's Abyss — Not an island but a massive whirlpool kingdom beneath the waves. Coral palaces and abyssal trenches hide ancient sea-god treasures.
+
+5. The Huntress Wilds of Artemis — Dense primordial forests where only the worthy survive. Monstrous beasts roam freely, and Artemis's handmaidens hunt anyone who trespasses without proving their skill.
+
+6. Apollo's Radiant Citadel — A gleaming white-marble city bathed in eternal sunlight. Home to oracles, poets, and a dark secret: the sun never sets because Apollo fears what lurks in the dark.
+
+7. The Merchant Straits — Lawless waters controlled by pirate kings and rogue demigods. Floating markets sell divine contraband, and no alliance holds for long.
+
+8. The Forgotten Atoll — A barren isle where Hera broods in exile, plotting to reclaim Olympus. Her schemes entangle every faction, and her spies are everywhere.

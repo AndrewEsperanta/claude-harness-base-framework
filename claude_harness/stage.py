@@ -36,6 +36,7 @@ class Stage:
     validator: Callable[[Path], bool] | None = None
     json_schemas: dict[str, dict] | None = None
     system_key: str | None = None
+    new_session: bool = False
 
     def get_system_key(self) -> str:
         """Return the placeholder key for injecting system prompt into turn template."""

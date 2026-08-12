@@ -1,0 +1,20 @@
+TITLE: The Blood of Gaia
+
+WORLD OVERVIEW:
+Gaia, the Earth Mother, is dying. Wounded by millennia of divine wars fought upon her body, she bleeds ichor from fissures that split continents. Where her blood pools, monstrous new life erupts — not the elegant creatures of myth but twisted, primal things born of pain. The earth itself rebels: mountains walk, valleys snap shut like jaws, and the ground swallows cities whole. Gaia's remaining consciousness has fragmented into five Aspects, each embodying a different emotion — Rage, Grief, Love, Fear, and Hope — scattered across the land and warring with each other. The gods are paralyzed: if Gaia dies, reality loses its foundation and everything built upon the earth crumbles into void. The player is a Geomancer, born from Gaia's blood with the ability to commune with the land itself. They must reunite Gaia's Aspects and heal her — or mercy-kill her and find a way to anchor reality to something new.
+
+MAJOR REGIONS:
+
+1. The Weeping Rift — A continent-spanning canyon where Gaia bleeds openly. Rivers of golden ichor flow along the canyon floor, spawning aberrant life. The Aspect of Grief dwells at its deepest point.
+
+2. The Walking Mountains — A range of peaks that have uprooted themselves and wander the plains, crushing anything in their path. The Aspect of Rage drives them, and settlements on their slopes cling on desperately.
+
+3. The Verdant Womb — A jungle of impossible fertility where life grows too fast, too dense, too hungry. The Aspect of Love resides here, nurturing everything without discrimination — predator and plague alike.
+
+4. The Hollow Cities — Urban centers swallowed into the earth, now existing in vast subterranean caverns. Citizens have adapted to underground life but live in terror of the next collapse.
+
+5. The Petrified Tide — A coastal region where the sea has turned to stone mid-wave. Ships are frozen in place, and the petrification creeps inland. The Aspect of Fear radiates from beneath the calcified waters.
+
+6. The Scar Plains — Flat expanses of raw, exposed earth-flesh where the soil has been stripped away. The surface pulses like living tissue, and touching it grants visions of Gaia's memories — her creation, her joy, her suffering.
+
+7. The Seedling Throne — A massive tree growing at the world's center, formed from Gaia's last conscious act. The Aspect of Hope sleeps within its trunk. If it blooms, Gaia may regenerate; if it's cut down, her death becomes irreversible.

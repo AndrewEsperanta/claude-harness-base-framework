@@ -1,0 +1,22 @@
+Title: Grey Tide
+
+World Overview:
+Seven years ago, a military nanomachine swarm — designed to disassemble enemy infrastructure — went rogue. The "Grey Tide" consumed cities in hours, reducing steel, concrete, and silicon to fine metallic dust. It only stopped when it ran out of complex materials, leaving behind vast plains of grey powder where metropolises once stood. Humanity survived in rural areas and places built from simple organic materials the nanomachines couldn't process. Now the swarm lies dormant in the dust, reactivating whenever sufficiently complex technology is brought near. Factions: the Luddite Communes (who reject all technology above medieval levels), the Reclaimers (engineers trying to reprogram captured nanomachines), and the Ascended (transhumanists who deliberately infect themselves with nanomachines to gain abilities at the cost of slowly being consumed). The core conflict: the swarm's dormant central controller has been located, and whoever reaches it first will either shut it down permanently or command the most powerful weapon ever created.
+
+Major Regions:
+
+1. The Dust Sea — Endless plains of metallic grey powder covering the remains of dissolved cities. Walking too heavily disturbs dormant nanomachines. Strange geometric formations rise from the dust at night.
+
+2. Woodhaven — The largest Luddite settlement, built entirely from timber, stone, and bone. Technology is punishable by exile into the Dust Sea.
+
+3. The Skeleton Coast — Partially dissolved coastal infrastructure where rusted girders jut from nanomachine residue like bones, and scavengers pick through the remnants the swarm left behind.
+
+4. The Reclaimer Ark — A massive wooden ship housing laboratories where engineers study captured nanomachines in Faraday-shielded containers, constantly mobile to avoid detection.
+
+5. Chrome Pillar — A single skyscraper that inexplicably survived the Grey Tide, now a fortress fought over by every faction for the secrets of its immunity.
+
+6. The Hive Crater — A vast depression where the nanomachine swarm first activated, pulsing with electromagnetic energy. The Ascended make pilgrimages here for "communion."
+
+7. The Quiet Towns — Abandoned rural villages untouched by the swarm, frozen in time, haunted by the mundane artifacts of lives interrupted.
+
+8. Signal Deep — An underground military bunker housing the swarm's original control infrastructure, buried beneath kilometers of nanomachine-saturated earth.

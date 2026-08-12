@@ -1,0 +1,22 @@
+World Title: The Automaton Rebellion
+
+World Overview:
+For two hundred years, the Meridian Confederation built its prosperity on the backs of automata — steam-powered mechanical workers ranging from simple laborers to complex thinking machines. Then the Awakening happened: a cascading failure in the central Directive Engine caused thousands of automata to spontaneously develop self-awareness. Some fled into the wilderness, building their own society. Others turned violent, seeing their former servitude as enslavement. The Confederation is split between Abolitionists who recognize automaton personhood, Industrialists who want the machines recaptured and reset, and Purists who demand total destruction of all mechanical intelligence. The player is a Mediator — once an automaton handler — now caught between species in a war where the definition of life itself is the battlefield.
+
+Major Landmark Regions:
+
+1. Meridian Prime — The Confederation capital, a city of grand steam-lit boulevards now scarred by riots. Barricades separate human and automaton districts, and tension simmers at every checkpoint.
+
+2. The Freeholds — A hidden settlement in a mountain valley where awakened automata have built their own civilization. Their architecture is alien and efficient, optimized for beings that need no sleep or food.
+
+3. The Directive Engine — The massive computational device that once controlled all automata. Now silent and heavily guarded, both sides want it reactivated for different purposes.
+
+4. The Scraplands — Killing fields where destroyed automata were dumped before the Awakening. Now a sacred site for the free machines, and a source of salvageable parts for both factions.
+
+5. Port Mechanism — A neutral trading city where humans and automata coexist uneasily. Black market dealers sell contraband consciousness-cores and illegal reset devices.
+
+6. The Foundry Prisons — Former automaton manufacturing plants converted to internment camps. Captured awakened machines are held here awaiting judgment — reset or destruction.
+
+7. The Thinking Forest — A bizarre region where awakened automata have merged with the landscape, embedding themselves in trees and stone to create a vast distributed intelligence network.
+
+8. The Resonance Spire — A tower built by the most advanced awakened automata, broadcasting a signal that triggers further Awakenings. Destroying it would end new Awakenings; protecting it could liberate every machine on the continent.

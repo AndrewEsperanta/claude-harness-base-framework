@@ -1,0 +1,22 @@
+WORLD TITLE: The Animal Kingdoms
+
+OVERVIEW:
+The age of humanity has ended. A divine plague sent by Sekhmet the lion goddess has wiped out nearly all human life, and the sacred animals of Egypt — once mere vessels for divine will — have evolved into sentient civilizations. Jackal-kin rule the necropolis cities, ibis-scholars maintain the old knowledge, crocodile warlords command the rivers, and scarab colonies build hive-cities beneath the dunes. These beast-nations now war, trade, and politic as humans once did, while the few surviving humans are kept as slaves, curiosities, or prophetic oracles. The old gods watch with amusement, placing bets on which species will claim dominion. The player is the last human pharaoh's heir — raised in secret among the ibis-scholars — who must unite or conquer the animal kingdoms to reclaim humanity's place, or forge a new covenant between species.
+
+MAJOR REGIONS:
+
+1. Anubis's Necropolis — A sprawling city of tombs repurposed as living quarters by the jackal-kin. They serve as undertakers and judges, maintaining order through ancestral law and fear of the dead.
+
+2. The Ibis Academies — Towering library-spires along the river where ibis-scholars preserve human knowledge, debate philosophy, and experiment with arcane sciences. They are physically weak but politically influential.
+
+3. The Crocodile Shallows — Fortified river-cities built on the backs of colossal ancient crocodiles. The croc-warlords control all waterborne trade and demand tribute from anyone who crosses their waters.
+
+4. The Scarab Underhive — Vast subterranean colonies where millions of scarab-kin labor in perfect coordination. Their tunnels undermine every surface nation, and their hive-queens trade minerals and engineering for surface goods.
+
+5. The Falcon Aeries — Mountain-top fortresses ruled by raptor-kin who worship Horus. They serve as mercenaries and messengers, selling their aerial superiority to the highest bidder.
+
+6. The Cat Courts — Luxurious palace-cities where feline-kin live in decadent splendor, protected by Bastet's favor. They control espionage networks and the drug trade, preferring manipulation to open warfare.
+
+7. The Serpent Wastes — Deep desert territories claimed by cobra-kin and viper clans. They guard the oldest temples and claim divine right as Wadjet's chosen, hoarding pre-plague human artifacts.
+
+8. The Human Reserves — Enclosed territories where surviving humans are kept — some as pampered curiosities, others as forced laborers. Secret resistance cells operate within, waiting for a leader.

@@ -1,0 +1,20 @@
+CASE 01: SUNLESS SPIRE
+
+World Overview:
+Neo-Shenzhen is a megacity built vertically across 200 levels. The ultra-rich inhabit the Solaris Tier at the summit, basking in natural sunlight, while millions below have never seen the sky. Society is stratified by altitude — each tier governed by its own corporate landlord. The core conflict centers on the "Lux Rebellion," a movement of lower-tier hackers and engineers who seek to redirect solar collectors downward, challenging the monopoly on light itself. Biomechanical augmentations are common but regulated by tier license; black-market implants from the undercity carry both power and risk of neural decay.
+
+Major Landmark Regions:
+
+1. The Substrate (Levels 1-15) — The pitch-black foundation layer, flooded with coolant runoff and inhabited by exiles who have adapted bioluminescent implants to survive in total darkness.
+
+2. Rustmarket Sprawl (Levels 30-50) — A chaotic bazaar of scrap traders, unlicensed surgeons, and smugglers. Neon signs flicker above stalls selling bootleg cyberware and synthetic organs.
+
+3. The Tram Veins (Levels 60-80) — A network of high-speed transit tunnels repurposed as gang territory. Armored rail-clans control passage between sectors and demand tolls in data or blood.
+
+4. Cloudbreak Industrial (Levels 100-120) — Massive fabrication plants where drones and laborers assemble goods destined for upper tiers. Toxic fumes create a permanent haze that locals call "the Grey."
+
+5. The Midsky Gardens (Level 140) — An artificial biome maintained by a rogue botanist collective, growing real plants under stolen UV lamps. A neutral zone where factions negotiate.
+
+6. Helios Corporate Ring (Level 170) — The administrative stronghold of Helios Corp, the dominant landlord-state. Glass-walled offices overlook the misery below, guarded by autonomous sentinels.
+
+7. The Solaris Tier (Level 200) — Open sky, natural light, and estates of impossible luxury. Access requires biometric clearance tied to bloodline or corporate rank. The final battleground of the Lux Rebellion.

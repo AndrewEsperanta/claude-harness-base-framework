@@ -1,0 +1,20 @@
+World Title: The Riftborn Engine
+
+World Overview:
+In the year 1887, the Empire of Aldworth cracked open the walls between dimensions using a colossal steam-powered device known as the Riftborn Engine. What poured through was not merely energy but living aether — a substance that warped reality itself. Now, fifty years later, the world is a patchwork of overlapping realities. The Aldworth Consortium controls the Engine and taxes dimensional passage, while the Veilwalker rebellion seeks to destroy it before reality collapses entirely. Rogue dimensions bleed into the landscape, spawning impossible creatures and terrain. The player is a Rift-Touched agent — someone mutated by aether exposure — navigating factional war, dimensional instability, and the creeping entropy that threatens all existence.
+
+Major Landmark Regions:
+
+1. The Brass Citadel of Aldworth — The imperial capital, a city of copper spires and steam-rail networks suspended above a dimensional scar. The Consortium rules from its highest tower.
+
+2. The Bleeding Margins — A frontier zone where multiple realities overlap, creating impossible geometry. Gravity shifts without warning and flora from alien worlds chokes the landscape.
+
+3. Undervault Station — A subterranean rail hub built to transport aether fuel. Now overrun by creatures that slipped through micro-rifts in the tunnel walls.
+
+4. The Clockwork Sanatorium — A massive hospital-factory where Rift-sickness patients are "treated" with mechanical organ replacements. Its director has darker ambitions.
+
+5. The Shattered Reach — An entire region frozen mid-explosion, suspended in time by a rift malfunction. Treasures and horrors alike hang motionless in the air.
+
+6. Port Carrion — A coastal black-market town where smuggled dimensional artifacts trade hands. Pirates here sail between realities, not just seas.
+
+7. The Engine Core — The heart of the Riftborn Engine itself, a cathedral-sized machine thrumming with aether. The final battleground where fate is decided.

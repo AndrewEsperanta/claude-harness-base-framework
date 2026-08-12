@@ -1,0 +1,22 @@
+CASE 08: GENE WARS
+
+World Overview:
+In 2130, CRISPR-9 technology made genetic self-modification as accessible as smartphone apps. Within a generation, humanity splintered into divergent subspecies. The Baselines cling to unmodified humanity and control most governments. The Optimized — corporate-engineered humans with enhanced intelligence, beauty, and lifespan — dominate the economy. The Spliced push further, incorporating animal DNA for radical physical abilities — wings, gills, armored skin — but face persecution as "abominations." And in the shadows, the Dissolvers seek to eliminate the concept of species entirely, engineering themselves into forms no longer recognizable as human. The world's governments enforce the Geneva Genetic Accords, which classify modifications into legal tiers, but enforcement is corrupt and selective. A genetic plague targeting specific modifications has begun spreading — clearly engineered, clearly deliberate — and every faction blames another. The player is a Gene Hunter, a freelance enforcer who tracks illegal modifications, now drawn into uncovering who created the targeted plague and why.
+
+Major Landmark Regions:
+
+1. The Purity Corridor (Washington D.C.) — The political heart of the Baseline movement. Neo-brutalist government buildings house the Genetic Compliance Bureau. Street protests between pro-modification and anti-modification groups turn violent daily.
+
+2. Chrysalis Tower (Dubai) — The world's premier legal modification clinic, run by the Optimized elite. Clients emerge taller, smarter, more beautiful — for a price that ensures genetic perfection remains a class privilege.
+
+3. The Splice Warrens (Mumbai Underground) — A vast tunnel network where Spliced communities live in hiding. Bioluminescent skin lights the passages. Residents sport wings, tails, compound eyes — hunted above, free below.
+
+4. Dissolver Hive (Location Shifts) — A nomadic community of beings so heavily modified they communicate through pheromones and bioelectric fields rather than speech. Their mobile habitat is grown from living tissue and relocates by crawling across landscapes.
+
+5. The Kennel (Former CDC, Atlanta) — A government quarantine facility where plague victims are imprisoned. Officially for treatment; actually for study. The infected dissolve — their modified genes unraveling in real-time. Escapes are common and terrifying.
+
+6. Black Helix Market (Lagos) — The world's largest illegal gene-mod bazaar. Open-air stalls sell everything from cosmetic eye-color shifts to military-grade bone-density upgrades. No questions asked, no refunds given.
+
+7. The Ark Vault (Svalbard) — Built alongside the seed vault, this facility stores unmodified human genome samples — the "pure" blueprint of humanity. Multiple factions want to destroy it or control it. Security is extreme but infiltration attempts are constant.
+
+8. Ground Zero (São Paulo) — Where the genetic plague first appeared. An entire district of corpses frozen in grotesque mid-mutation, sealed behind quarantine walls. The answer to who made the plague lies somewhere in the biological evidence within.

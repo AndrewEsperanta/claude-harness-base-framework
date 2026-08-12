@@ -1,0 +1,22 @@
+CASE 09: NEON SHOGUNATE
+
+World Overview:
+After a catastrophic global network collapse in 2088 — "The Great Severance" — wiped all digital infrastructure, Japan rebuilt fastest by merging ancient feudal governance with cutting-edge technology. The result: a techno-feudal archipelago where AI-augmented warlords called Daimyo control city-states, samurai are cyber-enhanced enforcers bound by digital honor codes, and corporations function as vassal clans paying tribute to their overlords. The Emperor is an AI construct — a symbolic figurehead whose neural network was trained on a thousand years of imperial lineage. Beneath the rigid hierarchy, a shadow class of ronin hackers — masterless operatives who rejected the honor-code implants — wage guerrilla warfare against the system. The Great Severance was not an accident; evidence suggests a Daimyo orchestrated it to seize power in the chaos. The player is a disgraced cyber-samurai whose honor code was corrupted, now operating as ronin to uncover which lord destroyed the old world to build this new one.
+
+Major Landmark Regions:
+
+1. Neo-Edo (Former Tokyo) — The capital city-state, a layered metropolis blending Edo-period aesthetics with holographic technology. Paper lanterns project AR data; wooden gates scan biometrics. The AI Emperor's palace dominates the skyline, its architecture shifting like a living woodblock print.
+
+2. The Forge Districts (Osaka) — Industrial heartland where cyber-samurai weapons and honor-code implants are manufactured. Massive automated foundries produce monofilament katanas and neural loyalty chips. Workers are indentured serfs bound by generational debt.
+
+3. Ronin Undernet (Distributed) — Not a physical location but a mesh network of hidden relay points across the archipelago. Access requires physical tokens passed hand-to-hand. The ronin coordinate here, sharing intel and contracts beyond the Daimyos' surveillance.
+
+4. The Floating Market (Inland Sea) — A fleet of trading vessels operating in neutral waters between city-states. No Daimyo's law applies here. Smugglers trade contraband tech, ronin recruit allies, and spies from every faction mingle in paper-walled teahouses on rocking decks.
+
+5. Mount Fuji Server Shrine — A massive data center built into the volcanic mountain, disguised as a Shinto shrine complex. It houses the AI Emperor's core processes and the archived honor-codes of every samurai. Pilgrims and hackers both seek it for different reasons.
+
+6. The Severance Scar (Former Akihabara) — The epicenter of the network collapse, now a dead zone where no electronics function. Twisted antenna towers and melted server racks form a metallic forest. Something still pulses beneath the rubble — the original weapon, perhaps still active.
+
+7. Clan War Frontier (Hokkaido) — The contested border between two rival Daimyo territories. Automated fortresses trade artillery fire across frozen fields. Cyber-samurai duel in ritualized combat to settle territorial disputes, broadcast live to both city-states.
+
+8. The Chrysanthemum Prison (Submarine Complex) — An underwater detention facility for ronin and political dissidents. Inmates are subjected to honor-code reimplantation — forced loyalty programming. Those who resist are never seen again. Breaking someone out requires navigating both ocean pressure and digital security.

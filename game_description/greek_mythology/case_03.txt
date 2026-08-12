@@ -1,0 +1,20 @@
+TITLE: The Unquiet Dead
+
+WORLD OVERVIEW:
+Hades has sealed the Underworld shut. No soul can pass beyond, and the dead rise as revenants across Greece. Cities are overrun by shades of the departed — some retain their memories and beg for rest, others have become feral wraiths consumed by rage. The living retreat into fortified sanctuaries blessed by Hestia's fading flame. Charon wanders the mortal world, his ferry beached on dry land, offering cryptic guidance. The player is a psychopomp — a mortal granted the power to shepherd souls — who must discover why Hades sealed the gates, fight through the undead plague, and ultimately breach the Underworld itself to confront the God of the Dead. But Hades may have sealed the gates not out of malice, but to contain something far worse that stirs in the deepest pits.
+
+MAJOR REGIONS:
+
+1. The Ashen Necropolis — A once-great city now ruled by intelligent revenants who have built a grotesque parody of living civilization, complete with a shade-king who refuses to accept death.
+
+2. The Mourning Fields — Vast plains covered in pale flowers where passive shades wander in eternal grief. Beautiful but deeply unsettling, the air saps the will of the living.
+
+3. Hestia's Last Hearth — A fortified sanctuary city where the living make their stand. The sacred flame keeps the dead at bay, but it dims each night and factional politics threaten unity.
+
+4. The Beached Styx — The River Styx has erupted into the mortal world, cutting a toxic black river across the landscape. Its waters grant invulnerability but dissolve the soul.
+
+5. The Bone Colosseum — An ancient amphitheater where a revenant warlord forces the living and dead alike to fight for sport, believing combat will earn passage to Elysium.
+
+6. The Sealed Gates — The physical entrance to the Underworld, sealed with divine chains. Cerberus guards not against escape, but against entry. Legions of desperate shades claw at the barrier.
+
+7. The Hollow Throne — Deep within the breached Underworld, Hades's palace sits empty. The truth lies deeper still — in the pit of Erebus, where primordial Darkness itself has awakened.

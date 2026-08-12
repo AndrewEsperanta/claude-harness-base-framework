@@ -1,0 +1,60 @@
+pipeline:
+  name: "arpg-scene-generation-stages1to5"
+  concurrency: 2
+  output_dir: "output/cases_v2"
+
+  vars:
+    MAX_FIX_LOOPS: "3"
+    PATCH_SIZE_M: "1000"
+
+  executor:
+    type: claude-code
+    project_dir: ".."
+    model: "claude-opus-4-8"
+    effort: "max"
+    bare: true
+    dangerously_skip_permissions: true
+    output_format: "json"
+
+  stages:
+    - name: story
+      system_prompt: prompts/stage1_story_system.md
+      turn_prompt: prompts/stage1_story_turn.md
+      expected_artifacts:
+        - world_lore.md
+        - regions.md
+        - story.md
+
+    - name: intention
+      system_prompt: prompts/stage2_intention_system.md
+      turn_prompt: prompts/stage2_intention_turn.md
+      expected_artifacts:
+        - game_intention.md
+
+    - name: raw_topology
+      system_prompt: prompts/stage3_topology_system.md
+      turn_prompt: prompts/stage3_topology_turn.md
+      expected_artifacts:
+        - raw_game_topology.json
+
+    - name: fulfilled_topology
+      system_prompt: prompts/stage4_fulfill_system.md
+      turn_prompt: prompts/stage4_fulfill_turn.md
+      expected_artifacts:
+        - fulfilled_game_topology.json
+
+    - name: outdoor_scene
+      system_prompt: prompts/stage5a_outdoor_system.md
+      turn_prompt: prompts/stage5a_outdoor_turn.md
+      expected_artifacts:
+        - outdoor_scene_graph.json
+
+    - name: landmark_layout
+      turn_prompt: prompts/stage5b_layout_turn.md
+      expected_artifacts:
+        - landmark_layouts.json
+
+    - name: scene_description
+      turn_prompt: prompts/stage5c_description_turn.md
+      expected_artifacts:
+        - scene_descriptions.json

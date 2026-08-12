@@ -1,0 +1,22 @@
+World Title: The Dying Skylands
+
+World Overview:
+The continent of Aethermoor does not rest upon the earth — it floats, held aloft by six Great Engines built by the ancient Mechanists, a civilization long vanished. For centuries, the sky-nations thrived above the toxic cloudbanks that shroud the world below. But now the Engines are failing. One has already gone silent, sending an entire province plummeting into the poisoned depths. The Ironwright Guild races to repair the remaining Engines using salvaged blueprints, while the Church of the Descent preaches that the fall is divine will and must not be resisted. Meanwhile, sky-pirates raid supply lines, and strange signals rise from below the clouds — suggesting something survived down there. The player is a Driftwright, an engine-mechanic turned adventurer, fighting to save a world literally falling apart.
+
+Major Landmark Regions:
+
+1. Coghaven — The central hub city built around Engine Prime, the largest and most stable of the Great Engines. Its markets bustle with traders, refugees, and spies from every faction.
+
+2. The Fallen Province — The shattered remains of a sky-island that crashed through the cloudbank. Players can descend into its wreckage, now half-submerged in toxic fog and overrun by mutated fauna.
+
+3. The Windchain Bridges — A network of suspended bridges and rail-lines connecting the remaining sky-islands. Constant pirate raids and structural decay make every crossing perilous.
+
+4. Engine Sepulcher — The ruin of the second Engine to fail, now a tomb filled with malfunctioning automata still executing ancient maintenance routines on machinery that no longer exists.
+
+5. The Cloudsea Depths — The forbidden surface world below, choked in chemical fog. Ancient ground-cities lie buried here, holding Mechanist secrets — and something that has been broadcasting signals upward.
+
+6. The Cathedral of Descent — Headquarters of the doomsday church, carved into the underside of a sky-island. Its followers sabotage repair efforts and worship the fall as rapture.
+
+7. The Scrapyard Archipelago — A chain of tiny islands used as junkyards and black markets. Salvagers strip old machines for parts, and illegal augmentation clinics operate in rusted hulls.
+
+8. The Mechanist Vault — A sealed installation within the core of Engine Prime, accessible only after reactivating ancient security systems. Contains the truth about why the Mechanists vanished.

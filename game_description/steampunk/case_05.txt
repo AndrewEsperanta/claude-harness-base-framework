@@ -1,0 +1,22 @@
+World Title: The Iron Plague
+
+World Overview:
+The continent of Vaelthur was on the cusp of an industrial golden age when the Iron Plague struck — a mysterious corrosion that spreads like disease through metal. Gears rust in seconds, boilers collapse overnight, and entire factories dissolve into red dust. The plague appears to be alive, creeping across the land in visible rust-fronts that consume all worked metal in their path. Society fractures: the Alchemist Enclave seeks a chemical cure, the Luddite Covenant embraces the plague as nature's vengeance on industry, and the Steamwright Vanguard pushes forward with experimental plague-resistant alloys. Cities fall silent as their machines die. The player is a Corrosion Hunter — an immune individual whose blood resists the plague — seeking the source of the infection in a world rapidly losing its technological foundations.
+
+Major Landmark Regions:
+
+1. Varnholme, the Rusted Capital — Once the grandest industrial city, now a graveyard of collapsed iron frameworks and silent smokestacks. Survivors huddle in wooden shelters amid the red dust.
+
+2. The Alchemist Enclave — A mountain fortress where chemists work frantically on anti-corrosion serums. Their experiments grow increasingly desperate and ethically questionable.
+
+3. The Living Rust Front — A miles-wide advancing wall of active corrosion, visibly consuming metal structures in real-time. Strange organic patterns form within the rust, suggesting intelligence.
+
+4. Greenhold — A Luddite stronghold that has abandoned all metal, returning to wood and stone. They welcome the plague and violently oppose any cure efforts.
+
+5. The Steamwright Proving Grounds — A mobile factory-fortress built on experimental alloy treads, constantly moving ahead of the rust front. Testing ground for new plague-resistant technology.
+
+6. The Fossil Yards — Ancient excavation sites where pre-industrial metal artifacts lie buried. These ancient metals seem immune to the plague, hinting at the infection's true nature.
+
+7. The Bloom Core — Deep within the rust front's origin point, a crater where something fell from the sky. The corrosion radiates outward from here, and at its center, metal grows rather than decays.
+
+8. The Last Railway — The final functioning rail line, defended at enormous cost. It connects the remaining uninfected settlements and serves as humanity's supply lifeline.

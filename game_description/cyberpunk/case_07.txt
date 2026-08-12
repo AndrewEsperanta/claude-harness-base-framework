@@ -1,0 +1,22 @@
+CASE 07: ORBITAL DECAY
+
+World Overview:
+By 2200, Earth's surface became uninhabitable due to industrial toxification. Humanity migrated to a ring of orbital habitats — thousands of stations connected by transit tubes, forming a fragile necklace around the dying planet. But equality did not follow humanity into space. The "Inner Ring" stations closest to the sun harvest unlimited solar energy and thrive, while "Outer Ring" habitats drift in shadow, rationing power and recycling every molecule. The Gravity Cartels control centrifugal spin — and therefore artificial gravity — charging stations for the privilege of not floating in zero-G. Without payment, bones atrophy and organs fail within months. A revolutionary movement called the Freefall Collective has adapted to zero-gravity existence through radical body modification, rejecting the cartels entirely. When a mysterious signal from Earth's surface suggests the planet may be recovering, every faction races to claim the birthright below — but someone is sabotaging stations to prevent anyone from descending.
+
+Major Landmark Regions:
+
+1. Solaris Prime (Inner Ring) — The wealthiest habitat, a cylinder 20km long with simulated weather, artificial oceans, and estates that mimic pre-collapse Earth. Its residents have never known scarcity and view Outer Ring dwellers as subhuman.
+
+2. The Umbral Warrens (Outer Ring) — A cluster of power-starved stations where residents live in near-darkness, huddled around thermal vents. Every watt is political. Murder over a charged battery is common.
+
+3. Spin Exchange Central — The Gravity Cartel's operational hub, a massive rotating station that sells centrifugal force to connected habitats via mechanical linkage. Armored and bristling with point-defense weapons.
+
+4. The Freefall Commons — A zero-gravity habitat where the Collective lives. Architecture is spherical; movement is three-dimensional. Residents have modified bodies — elongated limbs, prehensile feet, redistributed circulatory systems — adapted to permanent weightlessness.
+
+5. The Tether Graveyard — A field of severed transit tubes and destroyed station fragments, remnants of a past war between rings. Salvagers pick through debris, but unexploded ordnance and residual radiation make it treacherous.
+
+6. Descent Platform Meridian — The only surviving space elevator anchor point, controlled by no single faction. A heavily contested station where factions negotiate, spy, and assassinate to control access to Earth's surface.
+
+7. The Deadlight (Abandoned Station) — A derelict habitat where the saboteur's trail leads. Life support failed decades ago; it drifts in vacuum, filled with frozen corpses and encrypted data cores that may reveal who is destroying stations.
+
+8. Earth Observatory (Low Orbit) — A scientific station monitoring the planet's surface recovery. Lush green spreads across former wastelands on their screens. But the scientists are being killed one by one, and their data is being falsified.

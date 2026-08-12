@@ -1,0 +1,20 @@
+WORLD: THE HOLLOW DOMINION
+
+OVERVIEW:
+The dead outnumber the living one thousand to one. A necromantic cataclysm known as the Unraveling stripped the veil between life and death, and now every corpse that has ever been buried rises with a hunger for warmth. Civilizations have retreated to fortified city-states ringed by walls of consecrated iron and burning moats. Between these bastions lies an endless wasteland of shambling dead — not mindless, but organized under the will of Deathlords who remember their former lives and seek to reclaim what was theirs. Resources run thin, alliances fracture, and some cities have begun trading living prisoners to the Deathlords in exchange for truces. The player is a Warden — a specialist in navigating the deadlands between cities, carrying messages, supplies, and desperate hope.
+
+MAJOR REGIONS:
+
+1. Bastion Solenne — The largest surviving city-state, a tiered fortress where social class is determined by proximity to the center. The outer rings are barely defended; their residents are expendable shields.
+
+2. The Processional — An endless column of undead marching in a single direction, drawn by some unknown signal. It stretches for hundreds of miles and has carved a permanent trench into the earth.
+
+3. Graveflood Plains — Low-lying farmlands now submerged under a tide of risen corpses. They move like a slow sea, and settlements on stilts harvest from above while praying the tide never surges.
+
+4. The Deathlord Courts — Mobile kingdoms ruled by the most powerful undead, who maintain grotesque parodies of courtly life. They wage wars of territory and legacy against one another.
+
+5. The Iron Threshold — A massive wall spanning a mountain pass, humanity's single maintained highway between eastern and western city-states. It requires constant repair as the dead throw themselves against it ceaselessly.
+
+6. Ashenveil Monastery — A remote fortress where monks practice the art of soul-anchoring, preventing their own bodies from rising should they fall. They hold secrets that could end the Unraveling — or worsen it.
+
+7. The Compliance Cities — Settlements that surrendered to Deathlords and now exist in a horrific symbiosis. The living serve, the dead protect. Whether this is pragmatism or damnation is the war's central moral question.

@@ -1,0 +1,22 @@
+TITLE: The Dream Plague
+
+WORLD OVERVIEW:
+In a Victorian-era world resembling 1880s London, a pandemic of nightmares is consuming civilization. It began in the opium dens of Whitechapel — users started sharing the same dream, a vast plateau under alien stars where a faceless god holds court. Now the Dream Plague spreads without drugs: once you sleep near an infected person, you too enter the Dreamlands of Hastur, the King in Yellow. Victims don't die — they stop waking up, their bodies maintained by an involuntary metabolism while their minds serve as audience in Hastur's eternal performance. One-third of London's population lies in catatonic slumber. The Sleepless — those who use alchemical stimulants to stay awake indefinitely — are humanity's last functional defenders, though prolonged wakefulness brings its own hallucinations. The player is a Sleepless detective of Scotland Yard's Oneiric Division, investigating how the Plague crossed from dream into waking reality. The core conflict: find the physical anchor of Hastur's influence and sever it before the entire world becomes his dreaming audience — while your own sanity erodes from weeks without sleep.
+
+MAJOR LANDMARK REGIONS:
+
+1. Whitechapel Warrens — The plague's origin point, a labyrinth of opium dens and tenements where thousands lie in dreamless sleep, their bodies tended by automaton nurses built in desperation.
+
+2. The Sleepless Parliament — Westminster, converted into a 24-hour war room where stimulant-addled politicians and generals coordinate resistance, the gaslights never dimming.
+
+3. Bedlam Overflow — A massive field hospital in Hyde Park housing tens of thousands of plague victims in endless rows of cots, their collective dream-murmurs creating an audible drone.
+
+4. The Yellow Theatre — A condemned playhouse in Soho where a forbidden performance of "The King in Yellow" was staged; now a wound in reality where the Dreamlands bleed through physically.
+
+5. The Alchemist Quarter — Clerkenwell's district of stimulant brewers and mad chemists, producing the compounds that keep the Sleepless awake, each batch more toxic than the last.
+
+6. The Pneumatic Underground — London's experimental underground rail network, sealed off after train crews fell asleep simultaneously; now a dark transit system used by dream-cultists who worship Hastur.
+
+7. The Carcosa Overlap — A zone in the East End where the Dreamlands have fully manifested: twin suns hang in a yellow sky above black towers that exist simultaneously in London and in lost Carcosa.
+
+8. The Pallid Mask Vault — A secret repository beneath the British Museum containing artifacts related to Hastur, including the original manuscript of the play and a mask that allows controlled entry into the shared dream.

@@ -1,0 +1,22 @@
+CASE 10: DEAD FREQUENCY
+
+World Overview:
+In 2155, a corporate alliance called the Spectrum Consortium achieved total control over the electromagnetic spectrum — every radio wave, every data transmission, every photon of light in urban areas passes through their infrastructure and is taxed. Communication without their networks is illegal. The poor live in "signal poverty," unable to afford basic connectivity, cut off from employment, healthcare, and social existence. But beneath the licensed spectrum, a forbidden bandwidth exists — the Dead Frequency — a range of EM emissions that causes hallucinations, psychic phenomena, and eventually madness in those exposed to it. The Consortium discovered it accidentally and buried the research, but underground broadcasters called "Pirate Prophets" have learned to harness it, gaining genuine precognitive and telepathic abilities at terrible cost to their sanity. When Consortium CEO Elara Voss announces plans to weaponize the Dead Frequency for mass population control, every faction mobilizes. The player is a former Consortium signal engineer who was exposed to the Dead Frequency during a suppressed lab accident — now hunted by their former employer and experiencing abilities they cannot fully control.
+
+Major Landmark Regions:
+
+1. The Broadcast Citadel (Former Manhattan) — Consortium global headquarters, a tower bristling with antenna arrays that blanket the eastern seaboard. Every floor monitors, filters, and monetizes a different slice of the spectrum. The building itself is a weapon — capable of targeted signal denial to any individual.
+
+2. The Static Slums (Newark Sprawl) — Where signal-poor communities survive without connectivity. No AR overlays, no digital currency, no medical alerts. Residents communicate through physical bulletin boards and spoken word. A thriving analog black market operates here.
+
+3. Pirate Prophet Cathedral (Subway Depths) — An abandoned subway station converted into a Dead Frequency broadcasting temple. Prophets sit in circles, antennae wired into their skulls, communing through the forbidden bandwidth. Their predictions are uncannily accurate; their lifespans are measured in months.
+
+4. The White Noise Desert (Former New Jersey Industrial) — A zone where the Consortium floods all frequencies with meaningless static to prevent unauthorized transmission. Nothing electronic works normally. Travelers experience sensory distortion. Smugglers use it as a corridor precisely because surveillance fails here.
+
+5. Signal Haven (Underground Bunker Network) — A resistance network of Faraday-shielded safe houses where dissidents can speak freely without Consortium monitoring. Connected by physical courier lines. The only place where truth circulates uncorrupted.
+
+6. The Frequency Lab (Consortium Black Site) — The secret research facility where the Dead Frequency was first discovered and where weaponization experiments continue. Test subjects — prisoners and homeless people — are exposed to escalating doses. Most do not survive coherently.
+
+7. The Resonance Crater (Pine Barrens) — A natural geographic formation that amplifies the Dead Frequency. Those who enter experience shared hallucinations of possible futures. The Pirate Prophets consider it sacred ground; the Consortium wants it paved over and shielded.
+
+8. Voss Tower Penthouse (Orbital Relay) — The personal space station of CEO Elara Voss, connected to the Broadcast Citadel by private laser uplink. From here she oversees the weaponization project. Reaching her requires either infiltrating the Citadel's uplink or finding another way to orbit.

@@ -1,0 +1,22 @@
+CASE 05: CHROME PLAGUE
+
+World Overview:
+A nanomachine pandemic — the Chrome Plague — swept the globe in 2098, infecting all networked cybernetic implants. Billions who relied on neural interfaces, prosthetic limbs, and augmented organs found their bodies turned against them. The infected became "Chromed" — their implants fusing with flesh, growing metallic tumors, and eventually overriding their consciousness with a hive-signal. Unaugmented humans survived but now live in a world where technology itself is the enemy. The remaining megacities have split into Sterile Zones (tech-free enclaves protected by EMP barriers) and the Chromewastes (abandoned urban sprawl where the infected roam). A cure may exist in the research vaults of MedArk Corporation — the company that created the original nanomachines — but their fortress-labs are deep in infected territory. The player is a rare "Resistant" — someone whose implants rejected the plague — making them one of the few who can venture into the Chromewastes without succumbing.
+
+Major Landmark Regions:
+
+1. Bastion Prime (Former Berlin) — The largest Sterile Zone, protected by concentric EMP walls. Life inside is deliberately analog — paper records, mechanical tools, clockwork automation. A thriving but paranoid society that executes anyone showing signs of Chrome infection.
+
+2. The Chromewaste Corridor (Former Autobahn) — Hundreds of kilometers of abandoned highway littered with frozen vehicles and Chromed wanderers. The infected move in patterns — dormant by day, hunting by night, drawn to electromagnetic emissions.
+
+3. MedArk Omega Lab (Swiss Alps) — The sealed research complex where the nanomachines were developed. Multiple underground levels, each with increasing biosecurity. The deepest vaults may hold the cure — or something worse.
+
+4. Signal Spire (Former Frankfurt TV Tower) — A massive antenna array that the Chrome hive-mind has repurposed as a broadcast nexus. Destroying it could disrupt infected coordination across Europe, but the tower is encased in living metal and defended by the most evolved Chromed.
+
+5. The Flesh Market (Prague Undercity) — A black market where smugglers trade pre-plague augmentations and Resistant blood samples. Unregulated surgeons offer to remove implants — a procedure with a 40% fatality rate.
+
+6. Cathedral of Iron (Cologne) — A Gothic cathedral overtaken by Chrome growth, its spires now metallic antenna. The Chromed gather here in ritualistic patterns, suggesting the hive-mind has developed something resembling religion.
+
+7. The Quarantine Fleet (North Sea) — A flotilla of naval vessels maintaining distance from shore, housing researchers who study captured Chromed specimens. Ethical boundaries are nonexistent; the experiments are as horrifying as the plague itself.
+
+8. Patient Zero's Tomb (Geneva) — The hospital room where the first Chrome infection was documented. Now a crystallized shell of fused metal and bone, emitting a low-frequency hum. Resistants who enter report hearing whispered words in the static.

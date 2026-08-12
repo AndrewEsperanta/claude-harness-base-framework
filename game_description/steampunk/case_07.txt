@@ -1,0 +1,22 @@
+World Title: The Celestial Locomotive
+
+World Overview:
+The world of Orran is dominated by a single impossible structure: the Celestial Locomotive, a continent-spanning railway built by a god-like intelligence centuries ago. The train that runs upon it never stops — it is the size of a city, circles the world every thirty days, and is the only safe passage through the Ashstorms that rage across the open landscape. Civilizations have grown around the stations where the Locomotive pauses briefly, and aboard the train itself, an entire society thrives in its hundreds of carriages. But the Locomotive is slowing down. Its fuel — a crystallized substance called Cinder mined from the planet's core — is running out. The Station Lords hoard what remains, the Onboard Parliament debates rationing, and the Ash Nomads who survive outside claim the storms are weakening and the train is no longer needed. The player is a Stoker, one of the engineer-warriors who maintain the Locomotive's engines and defend it from threats both internal and external.
+
+Major Landmark Regions:
+
+1. The Eternal Engine — The front section of the Locomotive itself, a cathedral of pistons and furnaces where Stokers work in brutal heat. The oldest and most mysterious mechanisms lie in its sealed forward compartments.
+
+2. The Parliament Cars — The governing section of the train, opulent carriages where the Onboard elite live in luxury and debate the Locomotive's future while the lower cars starve.
+
+3. Station Terminus — The largest ground settlement, built around the Locomotive's longest stop point. A city of permanent scaffolding, repair docks, and desperate commerce.
+
+4. The Cinder Mines — Deep underground excavations where crystallized fuel is extracted. Increasingly dangerous as miners dig deeper, encountering pockets of pressurized gas and strange fossilized machinery.
+
+5. The Ashwastes — The open landscape between stations, scoured by corrosive storms. Ruins of pre-Locomotive civilizations lie buried beneath ash dunes, and Ash Nomad tribes navigate by reading storm patterns.
+
+6. The Dead Carriages — Abandoned rear sections of the Locomotive, decoupled centuries ago when fuel grew scarce. Now stationary, they have become lawless towns inhabited by exiles and criminals.
+
+7. The Undergrowth — A section of track where the rails pass through a massive tunnel system. Bioluminescent fungi and engineered insects have created an ecosystem here, tended by a reclusive cult.
+
+8. The Origin Terminal — The mythical starting point of the Locomotive's first journey, now buried under centuries of ash. Legend says the builder's workshop lies beneath, containing the secret to unlimited Cinder.

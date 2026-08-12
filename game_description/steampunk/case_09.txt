@@ -1,0 +1,20 @@
+World Title: Chronoworks — The Time-Wound War
+
+World Overview:
+In the empire of Horrenburg, clockmakers achieved the impossible: they built machines that could manipulate time. The Chronoworks — vast steam-powered temporal engines — were used to accelerate crop growth, slow aging for the elite, and even rewind battlefield casualties back to life. But overuse tore holes in time itself. Now temporal wounds scar the landscape — zones where past, present, and future bleed together simultaneously. Dinosaurs walk alongside steam-tanks, medieval armies clash with riflemen, and future ruins of cities that haven't been built yet litter the countryside. The Temporal Regency tries to seal the wounds, the Epoch Raiders exploit them for plunder across all eras, and the Stillborn — people displaced from erased timelines — seek to restore realities that no longer exist. The player is a Chronwright, a time-mechanic whose tools can stabilize or exploit the wounds, forced to choose which version of history deserves to survive.
+
+Major Landmark Regions:
+
+1. Horrenburg Eternal — The capital exists in multiple time-states simultaneously. Walk one street and see it as a medieval village; turn a corner and find it as a far-future ruin. Navigation requires temporal compasses.
+
+2. The Wound Fields — Open countryside torn by temporal fractures. Trenches from wars centuries apart overlap, and soldiers from different eras fight confused, endless battles against enemies they cannot comprehend.
+
+3. The Chronoworks Foundry — Where the temporal engines were built, now partially unstuck in time. Some chambers age visitors decades in seconds; others reverse them to infancy. The original blueprints lie within.
+
+4. The Stillborn Refuge — A pocket of stabilized time where displaced people from erased timelines gather. They remember worlds that never happened and fight to make them real again.
+
+5. The Epoch Market — A black-market bazaar operating inside a controlled time-loop. Every twelve hours it resets, but traders remember. Goods from all eras are available — for a price.
+
+6. The Fossil Spire — A future structure that appeared fully formed during a temporal eruption. Its technology is centuries ahead, but its walls bear scorch marks and desperate last messages from a coming apocalypse.
+
+7. The Anchor Vaults — Underground facilities containing Temporal Anchors: devices that pin specific locations to a single time-state. Destroying them would unleash total temporal chaos; protecting them maintains a fragile stability.

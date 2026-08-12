@@ -1,0 +1,20 @@
+TITLE: Sengoku of Shadows
+
+WORLD OVERVIEW:
+It is the late Sengoku period, but human warlords have long been deposed. Yokai clans now rule the fractured provinces of Japan, each commanding armies of lesser spirits and enslaved human vassals. The Tengu Shogunate controls the mountainous heartland, while the Kitsune Court manipulates coastal trade through illusion and diplomacy. Humanity survives in scattered resistance villages hidden behind crumbling shrine barriers. The player is a half-spirit ronin — born of a human mother and an oni father — rejected by both worlds. When an ancient sword surfaces that can sever the spiritual bonds yokai lords use to dominate humans, every faction mobilizes. The player must navigate shifting alliances between yokai clans while deciding whether to liberate humanity or claim dominion themselves.
+
+MAJOR LANDMARK REGIONS:
+
+1. The Shattered Shogunate (Tengu Fortress Complex) — A network of mountain fortresses perched on impossible cliff faces, connected by wind-bridges only Tengu can normally traverse. Storm clouds perpetually circle the peaks.
+
+2. Kitsune Bay (The Illusory Coast) — A prosperous port city where nothing is as it seems. Buildings shift layout nightly, and merchants may be fox spirits testing visitors' greed.
+
+3. The Oni Quarries (Bloodstone Depths) — Massive underground mines where enslaved humans extract crimson ore. Lava rivers illuminate caverns carved into the shapes of screaming faces.
+
+4. Kodama's Refuge (The Last Green) — An ancient forest where tree spirits shelter human survivors. The deeper one travels, the more time distorts — minutes outside become years within.
+
+5. The Drowned Shrine Road — A submerged highway connecting old temple sites, now patrolled by water yokai. At low tide, torii gates emerge from the sea, marking safe passage.
+
+6. Gashadokuro Plains (The Bone Fields) — Endless battlefields from the last human-yokai war, where giant skeletal yokai assembled from thousands of fallen soldiers still wander mindlessly.
+
+7. The Nue Citadel (Shifting Palace) — A castle that exists simultaneously in multiple locations, ruled by the chimeric Nue lord whose body is an amalgam of conquered yokai.

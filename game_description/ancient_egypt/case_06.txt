@@ -1,0 +1,22 @@
+WORLD TITLE: The Flesh of the Sun
+
+OVERVIEW:
+Ra is dying. The sun god's celestial body is visibly decaying — the sun itself has turned a sickly amber, weeping golden ichor that rains down upon the desert and mutates everything it touches. Plants grow into twisted golden abominations. Animals become radiant predators. Humans exposed too long transform into luminous, mindless servants of Ra's fading will. The priesthood of Ra has splintered — the Restorationists seek to heal their god through sacrifice, while the Eclipsers believe Ra must be mercy-killed to allow a new cosmic cycle. Meanwhile, other gods maneuver in the growing shadows, eager to claim the vacant solar throne. The player is a "Gilded" — someone partially transformed by the ichor who retains their mind, granting them power at the cost of slow, inevitable corruption.
+
+MAJOR REGIONS:
+
+1. Heliopolis Aurata — The holy city of the sun, now drowning in golden ichor. Its temples run with liquid light, and the fully transformed — beautiful, terrible, and empty — wander its streets in silent procession.
+
+2. The Amber Wastes — Open desert where ichor-rain has fused sand into vast amber plains. Creatures encased mid-motion in golden resin dot the landscape like grotesque statuary. Beneath the amber, things still move.
+
+3. The Shadow Kingdoms — Regions where cliffs or massive structures block the diseased sunlight. Here, civilizations have rebuilt in permanent shade, worshipping the darkness and fearing the dawn.
+
+4. The Celestial Barge Wreckage — Ra's solar barge has partially crashed into the mortal world, its divine hull embedded in a mountain range. The interior is a labyrinth of impossible geometry and concentrated ichor.
+
+5. The Eclipser Citadel — A fortress built inside a hollowed-out moon fragment pulled from the sky. The Eclipser faction develops weapons capable of killing a god, shrouded in artificial night.
+
+6. The Ichor Geysers — A volcanic region where golden corruption erupts from underground, creating fountains of mutagenic light. The Restorationists harvest it here for their healing rituals.
+
+7. The Penumbral Forest — A jungle that has grown impossibly fast under the mutated sunlight. Trees of gold-veined wood tower hundreds of feet, and their canopy creates a twilight realm where half-transformed beasts establish a new ecosystem.
+
+8. The Dying Eye — Ra's manifestation point in the mortal world: a hovering sphere of diseased solar fire above the desert. Approaching it grants immense power but accelerates the Gilded corruption exponentially.
