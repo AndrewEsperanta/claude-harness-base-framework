@@ -20,7 +20,7 @@ from claude_harness import (
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 GRAPH_PRIMITIVES_DIR = PROJECT_ROOT / "libs" / "graph_primitives"
-TERRAIN_TOOLKIT_DIR = PROJECT_ROOT / "libs" / "terrain_toolkit"
+TERRAIN_PIPE_ROOT = PROJECT_ROOT / "libs" / "terrain_toolkit" / "infinigen_terrain_pipe"
 
 
 def dynamic_template_vars(ctx: CaseContext) -> dict[str, str]:
@@ -28,7 +28,7 @@ def dynamic_template_vars(ctx: CaseContext) -> dict[str, str]:
     return {
         "GRAPH_PRIMITIVES_DIR": str(GRAPH_PRIMITIVES_DIR),
         "PROJECT_ROOT": str(PROJECT_ROOT),
-        "TERRAIN_TOOLKIT_DIR": str(TERRAIN_TOOLKIT_DIR),
+        "TERRAIN_PIPE_ROOT": str(TERRAIN_PIPE_ROOT),
     }
 
 
@@ -84,9 +84,9 @@ def main() -> None:
     config_path = Path(__file__).parent / config_name
     pipeline = Pipeline.from_yaml(config_path)
 
-    # Override template_vars on stages that need graph primitives path
+    # Override template_vars on stages that need dynamic paths
     for stage in pipeline.stages:
-        if stage.name in ("raw_topology", "outdoor_scene", "landmark_layout", "terrain_voronoi", "terrain", "terrain_material", "terrain_water", "terrain_roads", "terrain_landmarks"):
+        if stage.name in ("raw_topology", "outdoor_scene", "landmark_layout", "terrain_base"):
             original_vars = stage.template_vars
             if callable(original_vars):
                 def merged(ctx: CaseContext, _orig=original_vars) -> dict[str, str]:

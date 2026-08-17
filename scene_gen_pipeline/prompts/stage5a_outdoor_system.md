@@ -45,7 +45,7 @@ General: prefer NN at the LOW end of each range. Empty walking is boring — com
 
 ## Three Edge Types
 
-1. **spatial_relationship**: Describes relative spatial relationship between landmarks. Describe as richly as possible: approximate distance, cardinal direction, relative elevation difference (higher/lower and roughly how much), terrain character between them, etc. The more spatial detail, the better Stage 6 terrain generation will be.
+1. **spatial_relationship**: Describes relative spatial relationship between landmarks. Describe as richly as possible: approximate distance, cardinal direction, relative elevation difference (higher/lower and roughly how much), terrain character between them, etc. The more spatial detail, the better terrain generation will be.
 2. **connection**: A traversable path the player can walk/ride/travel. Properties: path_type (road, trail, bridge, tunnel, waterway, etc.), travel_description (terrain along the way, hazards, atmosphere).
 3. **visibility**: Line-of-sight — from landmark A you can see landmark B. Properties: what_is_visible (e.g. "the tower's spire"), visibility_conditions (clear weather, always, etc.).
 

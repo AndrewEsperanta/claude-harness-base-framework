@@ -59,6 +59,15 @@ pipeline:
       expected_artifacts:
         - scene_descriptions.json
 
+    # --- Stage 6: Terrain Generation ---
+    - name: terrain_base
+      new_session: true
+      system_prompt: prompts/stage6_terrain_system.md
+      turn_prompt: prompts/stage6_terrain_turn1.md
+      expected_artifacts:
+        - terrain/terrain_config.json
+        - terrain/terrain_white_model.blend
+
     # --- Stage 7: Supplementary Production Artifacts ---
     - name: asset_manifest
       system_prompt: prompts/stage7_supplementary_system.md

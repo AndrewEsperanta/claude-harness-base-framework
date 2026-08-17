@@ -58,15 +58,3 @@ pipeline:
       turn_prompt: prompts/stage5c_description_turn.md
       expected_artifacts:
         - scene_descriptions.json
-
-    # --- Stage 6: Terrain Generation (new session) ---
-    - name: terrain_voronoi
-      new_session: true
-      system_prompt: prompts/stage6_terrain_system.md
-      turn_prompt: prompts/stage6t1_voronoi_turn.md
-      expected_artifacts:
-        - terrain/voronoi_segmentation.json
-        - terrain/voronoi_layer1.png
-        - terrain/voronoi_layer2.png
-        - terrain/voronoi_layer3.png
-        - terrain/voronoi_combined.png

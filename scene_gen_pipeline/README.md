@@ -26,7 +26,7 @@ GAMEPLAY SYSTEMS (Stages 8a-8b)
   encounters → npc_dialogue
 ```
 
-Terrain generation (Stage 6) runs as a separate Python script (`scripts_terrain_phaseA.py`) using procedural generation libraries rather than LLM inference.
+Terrain generation (Stage 6) is handled separately by the infinigen-nature procedural pipeline (see `libs/terrain_toolkit/infinigen_terrain_pipe/infinigen/terrain/AGENT_API.md`).
 
 ## Running the Pipeline
 
@@ -150,11 +150,6 @@ output/cases_v2/<case_id>/
     ├── npc_dialogue_specifications.json  # Stage 8b
     ├── <28 supplementary artifacts...>
     ├── verify_*.py                # Per-artifact verification
-    └── terrain/                   # Stage 6 (procedural)
-        ├── voronoi_segmentation.json
-        ├── heightmap.raw
-        ├── splatmap.raw
-        └── <18 terrain data files>
 ```
 
 ## Design Principles
