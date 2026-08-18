@@ -68,7 +68,7 @@ seed = 42
 frequency = 1 / (200 * 0.67)
 bounds = (x_min, x_max, y_min, y_max)
 
-cells = enumerate_voronoi_cells(seed=seed, frequency=frequency, randomness=0.0, bounds=bounds)
+cells = enumerate_voronoi_cells(seed=seed, frequency=frequency, randomness=1.0, bounds=bounds)
 for i, cell in enumerate(cells):
     print(f"cell_id={i}, world_pos=({cell.world_pos[0]:.1f}, {cell.world_pos[1]:.1f})")
 ```

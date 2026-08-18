@@ -14,4 +14,4 @@ reference_repo/
 # libs/terrain_toolkit/dem_library/**/*.tif
 # libs/terrain_toolkit/terrain_textures/
 # libs/terrain_toolkit/road_textures/
-# libs/terrain_toolkit/vegetation_rocks_3d/
+# libs/terrain_toolkit/vegetation_3d/

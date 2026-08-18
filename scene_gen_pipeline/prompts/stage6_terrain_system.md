@@ -91,14 +91,14 @@ from infinigen.terrain.voronoi_assignment import enumerate_voronoi_cells, query_
 cells = enumerate_voronoi_cells(
     seed=42,
     frequency=1 / (200 * 0.67),  # ~0.00746 for 200m cells
-    randomness=0.0,
+    randomness=1.0,
     bounds=(x_min, x_max, y_min, y_max),
 )
 # Returns: list[VoronoiCell(grid_pos, world_pos, hash)]
 
 # Full layout with polygon boundaries
 shapes = query_voronoi_layout(
-    seed=42, frequency=0.00746, randomness=0.0,
+    seed=42, frequency=0.00746, randomness=1.0,
     bounds=(x_min, x_max, y_min, y_max),
 )
 # Returns: list[VoronoiCellShape(cell_id, world_pos, vertices, area, neighbors)]
@@ -278,7 +278,7 @@ Optional flag: `--subdivisions N` (default 64, higher = finer mesh but slower)
   "populated_bounds": [x_min, x_max, y_min, y_max, z_min, z_max],
   "voronoi_params": {
     "tile_size": 200,
-    "randomness": 0.0,
+    "randomness": 1.0,
     "tile_density": 1.0
   },
   "voronoi_cells": [
