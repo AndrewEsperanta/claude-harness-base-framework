@@ -1,5 +1,13 @@
 # Stage 6 Turn 1: Base Terrain Generation
 
+## Core Principle
+
+Design pure natural terrain as if no buildings or landmarks exist. Do NOT flatten areas for buildings or pre-accommodate structures. The terrain should represent its **primordial natural form** — what the land looked like before any civilization built on it.
+
+If the scene describes water bodies (rivers, lakes, ocean), their riverbeds/lakebeds/seabeds should still be reflected in the terrain elevation (via `height_offset`). The actual water elements are added in a later turn, but the underlying terrain shape should already accommodate them.
+
+---
+
 ## Input Artifacts
 
 Read and understand the following prior-stage artifacts before proceeding:
@@ -34,7 +42,7 @@ ls {{TERRAIN_PIPE_ROOT}}/infinigen/terrain/lib/cpu/elements/agent_river.so && ec
 
 If compilation is needed, follow the compilation steps in the system prompt's "Compilation Prerequisite" section.
 
-Verify that `agent_mountain.so`, `agent_river.so`, `agent_lake.so`, `agent_voronoi_rocks.so`, `agent_warped_rocks.so`, `agent_upsidedown_mountains.so`, `agent_water_river.so`, `agent_water_lake.so` all exist.
+Verify that `agent_mountain.so`, `agent_voronoi_rocks.so`, `agent_warped_rocks.so`, `agent_upsidedown_mountains.so` all exist.
 
 ---
 
@@ -49,7 +57,7 @@ Verify that `agent_mountain.so`, `agent_river.so`, `agent_lake.so`, `agent_voron
    - `x_min = -(width_m / 2)`, `x_max = width_m / 2`
    - `y_min = -(height_m / 2)`, `y_max = height_m / 2`
    - `z_min` = lowest elevation - 50m margin
-   - `z_max` = highest elevation + 50m margin
+   - `z_max` = max(`height_offset`) + max mountain `height` + 100m (MUST exceed tallest possible peak to avoid flat-top clipping)
 
 3. Choose and record a **seed** (use value `42` unless the scene demands otherwise)
 
@@ -84,20 +92,23 @@ For each enumerated cell, determine its tile type and parameters based on its po
 **Assignment logic**:
 - Determine which landmark/region each cell is nearest to or overlaps with
 - Use the terrain_type and regions.md descriptions to select parameters
-- Cells in sea/underwater areas → `Coast` with appropriate `direction_deg` and `sea_depth`
-- All other cells → `MultiMountains` with params reflecting the terrain character
+- All cells → `MultiMountains` with params reflecting the terrain character
 - Apply `height_offset` to match the elevation profile from the scene graph
+- Do NOT use `Coast` tile type (no water features in this turn)
 
 **Key terrain-type mappings** (adjust based on actual scene content):
 - Urban terraced hills → `MultiMountains(min_freq=0.0008, max_freq=0.002, height=50, coverage=0.4)`
 - Dense forest hills → `MultiMountains(min_freq=0.0006, max_freq=0.002, height=80, coverage=0.6)`
 - Flat marsh/wetland → `MultiMountains(min_freq=0.0003, max_freq=0.0008, height=12, coverage=0.3)`
 - Dramatic cliffs → `MultiMountains(min_freq=0.002, max_freq=0.005, height=150, coverage=0.7)`
-- Coastal (sea-facing) → `Coast(direction_deg=<toward_sea>, beach_size=75, sea_depth=<from_graph>)`
+- Coastal/beach area → `MultiMountains(min_freq=0.0003, max_freq=0.0008, height=8, coverage=0.2)` with low/negative `height_offset`
 
-**Important**: 
-- Coast tiles are ONLY for the actual coastline edge — the strip of cells where land meets sea
-- `height_offset` should approximate the base elevation at that cell's position as indicated by the scene graph
+**Important**:
+- `height_offset` is the **base ground elevation** — the altitude of the terrain floor at that cell. It represents where the ground IS, not what sits on top of it.
+  - Use it for: ocean floor (negative), coastal lowlands (~0), plateaus (positive), highland basins
+  - Do NOT use it to create mountain peaks — mountains are separate feature elements placed ON TOP of the ground
+  - If a Mountain element will be placed at a cell, keep that cell's `height_offset` at the natural ground level (e.g. a volcano on plains → `height_offset ≈ 0`, volcano height comes from the Mountain element's `height` param)
+  - The Mountain element's `base_elevation` parameter should match the local `height_offset`, so it rises from the correct ground level
 - Don't try to create exact elevation matches — the Voronoi tile noise is procedural; `height_offset` provides the baseline
 
 ---
@@ -155,9 +166,11 @@ Review the output. The elevations should be in the right ballpark (within ~30-50
 Add elements in **strict order**. For each element instance, follow the iteration protocol:
 1. Think about what the element should achieve
 2. Propose specific parameters
-3. Query the heightmap in the element's region
+3. Add the element to the config and query the heightmap **of the current full element combination** in the element's region
 4. Verify the result matches expectations
 5. If not, adjust and re-query (max 2 adjustment loops per element)
+
+**Critical**: You are always querying the LATEST state of all elements combined. Each query reflects the cumulative effect of all previously added elements plus the one you just added. This is how you see interactions between elements.
 
 **Order**:
 
@@ -190,33 +203,26 @@ For each:
 - Set `mask_bounds` to cover the relevant terrain area
 - Adjust `mask_shift` for density (-0.3 = moderate, -0.5 = dense, 0.2 = sparse)
 
-#### 4e. Rivers and Lakes
+#### 4e. Rivers and Lakes — SKIPPED
 
-Add rivers/lakes described in the scene graph edges and regions:
-- Rivers: trace waypoints from source to mouth using terrain coordinates `[scene_x, scene_z]`
-- Width and depth should increase downstream
-- `bank_slope`: 1-2 for gentle floodplain, 3+ for steep canyon
-- Lakes: place at described locations with appropriate radius and depth
-
-For each water feature:
-- Query heightmap BEFORE adding (to see the terrain the water cuts through)
-- Then add and query AFTER to see the carved result
-- Verify the carve depth and shape are reasonable
+Water features (River, Lake, WaterRiver, WaterLake) are NOT generated in this turn. Do not add any river or lake elements. However, if the scene describes water bodies, reflect their basins in the terrain via `height_offset` — e.g. a river valley should have lower `height_offset` cells along its path, a lake area should have a depression.
 
 ---
 
 ### Step 5: Final Validation
 
-After all elements are added:
+After all elements are added, perform a comprehensive check. In this step you may freely:
+- Query the full heightmap at 64×64 resolution over the entire bounds
+- Query subregions at higher resolution to inspect specific areas
+- Query with certain elements removed to understand each element's contribution
+- Compare different element combinations
 
-1. Query the full heightmap at 64×64 resolution over the entire bounds
-2. Check key conditions:
+Check key conditions:
    - Inland areas above sea level (positive heights where expected)
-   - Coast transitions smoothly from land to sea
-   - Underwater areas at appropriate negative depths
-   - River channels lower than surrounding terrain
+   - Water body areas have appropriate depressions in `height_offset`
    - No unexpected holes or spikes
-3. If issues found, identify the problematic element and adjust (max 1 adjustment round)
+   - Terrain elevation profile roughly matches the scene graph node elevations
+If issues found, identify the problematic element and adjust (max 1 adjustment round)
 
 ---
 
@@ -259,5 +265,5 @@ Document all seeds and random parameters in the final config JSON under a `"_met
 - `terrain/terrain_config.json` is valid JSON matching the AgentTerrainConfig schema
 - `terrain/terrain_white_model.blend` exists and is >1MB (non-empty mesh)
 - The terrain elevation profile roughly matches the outdoor_scene_graph node elevations
-- Coast/sea areas have negative elevation, inland areas positive
+- Water body areas (if any) have depressions in the terrain via `height_offset`
 - The terrain looks like the described world (cliffs where cliffs should be, flat where flat should be)

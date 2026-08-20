@@ -198,7 +198,20 @@ Only 2 tile types available in Agent mode:
 }
 ```
 
-`height_offset` shifts the entire cell vertically — use to match the elevation profile from the scene graph.
+`height_offset` is the **base ground elevation** of a cell — the altitude of the terrain surface before any tile noise or feature elements are added on top. Think of it as the "sea level" for that region.
+
+Key semantics:
+- **It defines where the ground is, not what's on top.** If you plan to place a Mountain element at a location, the `height_offset` of that cell should remain at the natural ground level (e.g. plains = 0). The Mountain's `base_elevation` parameter will match this value, and the mountain rises above it.
+- **Use it for large-scale geographic elevation:** ocean floor (negative), coastal lowlands (~0), plateaus (positive), highland basins (elevated). These represent the "floor" that everything else sits on.
+- **Do NOT inflate height_offset to create peaks.** Mountains, volcanoes, cliffs are created by feature elements (type: "mountain"), not by raising height_offset. A volcano on a plain should have `height_offset ≈ 0` for that cell, with the volcano's height coming from the Mountain element.
+- **Neighboring cells blend smoothly** — the system interpolates height_offset between adjacent cells, so gradual elevation changes (e.g. coastal plain → highland) produce smooth terrain gradients, not cliffs.
+
+Examples:
+- Ocean floor: `height_offset: -80`
+- Coastal plain: `height_offset: 0`
+- Foothills: `height_offset: 40`
+- Highland plateau: `height_offset: 150`
+- Mountain base (where a Mountain element will be placed): `height_offset: 40` (NOT 200 — the mountain element adds height on top)
 
 ---
 
@@ -222,7 +235,17 @@ Only 2 tile types available in Agent mode:
 | `cliff` | Asymmetric steep face (escarpments) |
 | `general_mountain` | Complex ridged peaks (most natural) |
 
-Key params: `center`, `radius`, `height`, `profile`, `steepness`, `elongation`, `orientation_deg`
+Key params: `center`, `radius`, `height`, `profile`, `steepness`, `elongation`, `orientation_deg`, `base_elevation`
+
+**`base_elevation`** (critical): Mountains compute height relative to z=0. If the LandTile at the mountain's location has `height_offset=X`, you MUST set `base_elevation=X` so the mountain peaks above the terrain surface. Without it, the mountain will be buried underground.
+
+Formula: `base_elevation` = `height_offset` of the nearest Voronoi cell to the mountain center.
+
+### UpsidedownMountains
+
+Key params: `floating_height`, `frequency`, `randomness`, `base_elevation`, `mask`, `mask_bounds`, `mask_mode`
+
+**`base_elevation`**: Same logic as mountains — set to the local `height_offset` so the floating formation appears at the correct altitude.
 
 ### River
 
@@ -298,6 +321,14 @@ Optional flag: `--subdivisions N` (default 64, higher = finer mesh but slower)
 ```
 
 `populated_bounds` defines the meshing volume: `[x_min, x_max, y_min, y_max, z_min, z_max]` in terrain coordinates.
+
+**Z Ceiling (限高) Rule**: The `z_max` value in `populated_bounds` is a hard ceiling — any terrain above it gets clipped flat. You MUST ensure:
+- `z_max` > max(`height_offset`) + max mountain `height` × 0.8 (effective peak ratio)
+- Formula: `z_max = max_height_offset + max_mountain_height + 100` (safe margin)
+- Example: if highest cell offset = 228m and tallest mountain = 450m, set `z_max ≥ 228 + 450×0.8 + 100 = 688m` → use 700m
+- `z_min` should be below the lowest coast cell's `height_offset` minus sea depth
+
+If you see flat-topped artifacts at the terrain ceiling in the exported .blend, raise `populated_bounds[5]`.
 
 ---
 
