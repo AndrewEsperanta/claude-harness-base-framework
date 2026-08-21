@@ -249,11 +249,11 @@ Key params: `floating_height`, `frequency`, `randomness`, `base_elevation`, `mas
 
 ### River
 
-Key params: `waypoints` (polyline), `width` (float or list), `depth` (float or list), `bank_slope`, `meander_amplitude`, `meander_frequency`, `enable_erosion`
+Key params: `waypoints` (polyline), `width` (float or list), `depth` (float or list), `noise_scale`, `noise_freq`, `max_segment_length`, `segment_overlap`, `grid_resolution`, `enable_erosion`
 
 ### Lake
 
-Key params: `center`, `radius` (float or [rx,ry]), `depth`, `shore_slope`, `shore_noise_amplitude`
+Key params: `center`, `radius` (float or [rx,ry]), `depth`, `noise_scale`, `noise_freq`, `shore_noise_amplitude`, `grid_resolution`
 
 ### VoronoiRocks / WarpedRocks
 

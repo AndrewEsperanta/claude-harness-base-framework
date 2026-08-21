@@ -158,8 +158,8 @@ For **each** water feature, follow this strict protocol:
 1. **Think**: What should this water feature achieve? Where does it flow/sit? What elevation did the Step 1 query reveal at this location?
 
 2. **Propose**: Choose specific parameters:
-   - River: `name`, `waypoints`, `width`, `depth`, `elevation` (per-waypoint terrain Z from query), `bank_slope`, `meander_amplitude`
-   - Lake: `name`, `center`, `radius`, `depth`, `water_level` (terrain Z at center from query), `shore_slope`, `shore_noise_*`
+   - River: `name`, `waypoints`, `width`, `depth`, `elevation` (per-waypoint terrain Z from query), `noise_scale`, `noise_freq`, `max_segment_length`, `segment_overlap`, `grid_resolution`
+   - Lake: `name`, `center`, `radius`, `depth`, `water_level` (terrain Z at center from query), `noise_scale`, `noise_freq`, `shore_noise_amplitude`, `grid_resolution`
    - Set `elevation`/`water_level` to `null` to let the system auto-query (recommended when you trust the terrain is correct at that point)
 
 3. **Query**: Add the feature to the config and query heightmap in the feature's region:
@@ -173,9 +173,11 @@ river_feature = {
     "width": 15,
     "depth": 4,
     "elevation": [elev0, elev1, ...],  # queried terrain heights (or null for auto-query)
-    "bank_slope": 2.0,
-    "meander_amplitude": 20,
-    "meander_frequency": 0.005,
+    "noise_scale": 0.3,
+    "noise_freq": 0.02,
+    "max_segment_length": 150.0,
+    "segment_overlap": 15.0,
+    "grid_resolution": 128,
     "smoothness": 0.5,
 }
 config_dict["features"].append(river_feature)
@@ -256,7 +258,6 @@ for feat in config_dict["features"]:
             "radius": feat.get("radius", 50),
             "shore_noise_freq": feat.get("shore_noise_freq", 0.03),
             "shore_noise_amplitude": feat.get("shore_noise_amplitude", 0.15),
-            "shore_noise_octaves": feat.get("shore_noise_octaves", 4),
             "surface_noise_amplitude": 0.1,
             "surface_noise_frequency": 0.01,
         })
@@ -353,7 +354,7 @@ Update the `_metadata` section:
 
 ### AgentRiver (subtract)
 
-Carves parabolic channel: `floor = elevation[i] - depth * (1 - lateral²)`
+Carves channel via pre-baked occupancy grid (128³ SDF volume per segment). Long rivers are split into segments automatically.
 
 | Parameter | Type | Key Notes |
 |-----------|------|-----------|
@@ -361,13 +362,15 @@ Carves parabolic channel: `floor = elevation[i] - depth * (1 - lateral²)`
 | `width` | float or [float, ...] | Per-waypoint. Widens downstream. |
 | `depth` | float or [float, ...] | Per-waypoint. Deeper downstream. |
 | `elevation` | float, [float,...], or null | Per-waypoint terrain Z. **null = auto-query** (recommended). |
-| `bank_slope` | float (2.0) | Higher = steeper walls. |
-| `meander_amplitude` | float (0) | Perpendicular offset. 20-50 for natural rivers. |
-| `meander_frequency` | float (0.005) | How often river meanders. |
+| `noise_scale` | float (0.3) | Perlin noise amplitude on channel surface. |
+| `noise_freq` | float (0.02) | Perlin noise frequency. |
+| `max_segment_length` | float (150.0) | Max arc-length per grid segment (meters). |
+| `segment_overlap` | float (15.0) | Overlap between adjacent segments (meters). |
+| `grid_resolution` | int (128) | Voxel grid resolution N (N³ per segment). |
 
 ### AgentLake (subtract)
 
-Carves parabolic bowl: `floor = water_level - depth * (1 - r²)`
+Carves basin via pre-baked occupancy grid (128³ SDF volume). Bowl shape with shore noise.
 
 | Parameter | Type | Key Notes |
 |-----------|------|-----------|
@@ -375,8 +378,10 @@ Carves parabolic bowl: `floor = water_level - depth * (1 - r²)`
 | `radius` | float or [rx, ry] | Elliptical if list. |
 | `depth` | float (8) | Max depth at center. |
 | `water_level` | float or null | Terrain Z at center. **null = auto-query** (recommended). |
-| `shore_slope` | float (3.0) | Bank steepness. |
+| `noise_scale` | float (0.3) | Perlin noise amplitude on basin surface. |
+| `noise_freq` | float (0.02) | Perlin noise frequency. |
 | `shore_noise_amplitude` | float (0.15) | Shoreline irregularity (fraction of radius). |
+| `grid_resolution` | int (128) | Voxel grid resolution N (N³). |
 
 ---
 
