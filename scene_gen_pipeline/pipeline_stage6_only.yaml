@@ -1,0 +1,34 @@
+pipeline:
+  name: "arpg-scene-generation-stage6-only"
+  concurrency: 2
+  output_dir: "output/cases_v2"
+
+  vars:
+    MAX_FIX_LOOPS: "3"
+    PATCH_SIZE_M: "1000"
+
+  executor:
+    type: claude-code
+    project_dir: ".."
+    model: "claude-opus-4-8"
+    effort: "max"
+    bare: true
+    dangerously_skip_permissions: true
+    output_format: "json"
+
+  stages:
+    - name: terrain_base
+      new_session: true
+      system_prompt: prompts/stage6_terrain_system.md
+      turn_prompt: prompts/stage6_terrain_turn1.md
+      expected_artifacts:
+        - terrain/terrain_config.json
+        - terrain/terrain_white_model.blend
+
+    - name: terrain_water
+      system_prompt: prompts/stage6_terrain_system.md
+      turn_prompt: prompts/stage6_terrain_turn2.md
+      expected_artifacts:
+        - terrain/water_topology.json
+        - terrain/water_mask.npy
+        - terrain/water_system_visualization.png

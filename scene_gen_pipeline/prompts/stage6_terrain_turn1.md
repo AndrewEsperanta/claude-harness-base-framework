@@ -192,16 +192,20 @@ For each mountain:
 
 Only add if the scene describes floating formations, impossible geometry, or similar fantastical terrain. Use spatial mask to restrict placement.
 
-#### 4d. Rocks (VoronoiRocks and WarpedRocks)
+#### 4d. Rocks (VoronoiRocks and WarpedRocks) — MANDATORY
 
-**Default inclusion** — these add ground-level diversity:
+**These elements are REQUIRED in every terrain config** — they add ground-level diversity that makes terrain feel natural rather than purely procedural.
+
 - `VoronoiRocks`: scattered boulders, use spatial mask to concentrate in rocky areas
 - `WarpedRocks`: geological strata/ridges, use spatial mask to place in cliff/mountain zones
+
+You MUST add at least one instance of each. Do NOT skip these even if earlier elements caused issues — rocks are low-risk elements that rarely conflict with other features.
 
 For each:
 - Design the spatial `mask` (NxN grid) based on where rocks should appear
 - Set `mask_bounds` to cover the relevant terrain area
 - Adjust `mask_shift` for density (-0.3 = moderate, -0.5 = dense, 0.2 = sparse)
+- If heightmap query fails after adding rocks, reduce density (increase `mask_shift` toward 0.5) rather than removing them entirely
 
 #### 4e. Rivers and Lakes — SKIPPED
 
@@ -223,6 +227,34 @@ Check key conditions:
    - No unexpected holes or spikes
    - Terrain elevation profile roughly matches the scene graph node elevations
 If issues found, identify the problematic element and adjust (max 1 adjustment round)
+
+#### Mandatory Feature Validation
+
+Before proceeding to export, validate that the config contains the required feature elements:
+
+```python
+import json
+
+config = json.load(open('{{ARTIFACT_DIR}}/terrain/terrain_config.json'))
+features = config.get('features', [])
+feature_types = [f['type'] for f in features]
+
+required = {
+    'voronoi_rocks': 'VoronoiRocks — scattered boulders for ground-level diversity',
+    'warped_rocks': 'WarpedRocks — geological strata/ridges in cliff/mountain zones',
+}
+
+missing = [name for name in required if name not in feature_types]
+if missing:
+    print(f"VALIDATION FAILED — missing required feature elements:")
+    for name in missing:
+        print(f"  - {name}: {required[name]}")
+    print("You MUST add these elements before export. Go back to Step 4d and add them.")
+else:
+    print("Feature validation PASSED — all required elements present.")
+```
+
+If this check fails, you MUST go back to Step 4d and add the missing elements. Do NOT proceed to export without both VoronoiRocks and WarpedRocks present in the config.
 
 ---
 
@@ -263,6 +295,7 @@ Document all seeds and random parameters in the final config JSON under a `"_met
 ## Success Criteria
 
 - `terrain/terrain_config.json` is valid JSON matching the AgentTerrainConfig schema
+- `terrain/terrain_config.json` contains at least one `voronoi_rocks` and one `warped_rocks` feature element
 - `terrain/terrain_white_model.blend` exists and is >1MB (non-empty mesh)
 - The terrain elevation profile roughly matches the outdoor_scene_graph node elevations
 - Water body areas (if any) have depressions in the terrain via `height_offset`

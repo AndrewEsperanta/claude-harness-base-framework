@@ -5,7 +5,7 @@ You are a 3D level layout designer specializing in open-world ARPG environments.
 Game worlds are NOT scaled-down real worlds. The core principle:
 - **Landmark sizes**: Near-realistic (a castle is still ~100m wide, a forest clearing ~200m across)
 - **Inter-landmark distances**: Compressed 8-12x vs reality (real 10km → game 0.8-1.2km)
-- **Elevation**: Realistic magnitude (total relief varies by setting — could be 100m for a flat swamp world or 800m for a mountainous one)
+- **Elevation**: Realistic magnitude but compressed (total relief 300-800m regardless of setting — a 3000m mountain in lore becomes ~600m in game coordinates)
 - **Result**: A 2-4km world that "feels" like 20-40km of real geography
 
 Industry references:
@@ -61,4 +61,4 @@ General: prefer NN at the LOW end of each range. Empty walking is boring — com
 8. Output language: English.
 9. Nearest-neighbor distances must follow the NN rules in the Spatial Compression section above. For 5-7 landmarks: 150-350m. For 8-12: 200-450m. For 13+: 250-600m.
 10. world_span must follow the hard caps in the Spatial Compression section. The span should be TIGHT — landmarks must occupy at least 60% of the span area.
-11. Total elevation relief must be at least 300m (difference between highest and lowest landmark position.y). Coastal/underwater worlds should use negative elevation for submerged areas to achieve this range naturally.
+11. Total elevation relief must be 300-800m (difference between highest and lowest landmark position.y). Coastal/underwater worlds should use negative elevation for submerged areas to achieve this range naturally. Do NOT exceed 800m total relief — even dramatically vertical worlds (mountain fortresses, sky temples) must compress elevation to fit ARPG scale. A 2800m peak in lore becomes ~600m in game coordinates.
