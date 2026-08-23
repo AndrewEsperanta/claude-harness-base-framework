@@ -1,0 +1,54 @@
+pipeline:
+  name: "arpg-scene-generation-stage6-turn2to5"
+  concurrency: 2
+  output_dir: "../output/cases_v2"
+
+  vars:
+    MAX_FIX_LOOPS: "3"
+    PATCH_SIZE_M: "1000"
+
+  executor:
+    type: claude-code
+    project_dir: ".."
+    model: "claude-opus-4-8"
+    effort: "max"
+    bare: true
+    dangerously_skip_permissions: true
+    output_format: "json"
+
+  stages:
+    - name: terrain_water
+      new_session: true
+      system_prompt: prompts/stage6_terrain_system.md
+      turn_prompt: prompts/stage6_terrain_turn2.md
+      expected_artifacts:
+        - terrain/water_topology.json
+        - terrain/water_mask.npy
+        - terrain/water_system_visualization.png
+
+    - name: terrain_mesh
+      system_prompt: prompts/stage6_terrain_system.md
+      turn_prompt: prompts/stage6_terrain_turn3.md
+      expected_artifacts:
+        - terrain/terrain_mesh.blend
+        - terrain/mesh_metadata.json
+
+    - name: terrain_derivatives
+      system_prompt: prompts/stage6_terrain_system.md
+      turn_prompt: prompts/stage6_terrain_turn4.md
+      expected_artifacts:
+        - terrain/slope_map.raw
+        - terrain/normals_map.raw
+        - terrain/flow_map.raw
+        - terrain/wear_map.raw
+        - terrain/sediment_map.raw
+        - terrain/terrain_analysis.png
+
+    - name: terrain_materials
+      new_session: true
+      system_prompt: prompts/stage6_terrain_system.md
+      turn_prompt: prompts/stage6_terrain_turn5.md
+      expected_artifacts:
+        - terrain/terrain_textured.blend
+        - terrain/material_rules.json
+        - terrain/terrain_textured_render_overhead.png
