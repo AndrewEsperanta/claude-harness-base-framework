@@ -2,56 +2,52 @@
 
 ## Core Principle
 
-Add water features (riverbeds, lakebeds) to the **existing Turn 1 terrain**. The terrain from Turn 1 represents the primordial natural landform — this turn carves water channels and lake basins into it.
+Design natural water systems based on terrain hydrology analysis. Water follows physics — it flows downhill, accumulates in depressions, and forms drainage networks. Do NOT pre-accommodate landmarks or flatten anything for buildings. Determine water placement from the terrain's primordial natural form.
 
-**Important constraints:**
-- Do NOT pre-accommodate landmarks — terrain should remain natural/primordial
-- Only use `AgentRiver` and `AgentLake` elements (terrain carving)
-- Water surface meshes (`water_bodies` section) are added at the end once all carving is verified
-- Must query current heightmap FIRST, then decide water feature placement based on actual terrain shape
-- Each feature gets a unique `name` field (e.g. `"main_river"`, `"crater_lake"`) for traceability
-
-**"Water" is broadly defined** — this turn handles ANY fluid-containing terrain depression:
-- Rivers, streams, creeks (flowing water)
-- Lakes, ponds, reservoirs (still water)
-- Lava rivers, lava channels (flowing lava — same carving, different visual)
-- Crater lakes, lava lakes (still lava/acid — same carving)
-- Hot springs, geysers (small depressions)
-- Underground rivers emerging at surface (partial riverbed)
-
-All use the same `AgentRiver`/`AgentLake` subtract elements — the difference is visual (material/shader), not geometric.
+This turn does NOT modify terrain geometry. It analyzes the existing terrain to identify where water naturally exists, then outputs a water topology data structure and visualization for downstream consumption.
 
 ---
 
 ## Input Artifacts
 
-Read and understand the following before proceeding:
-
-- `{{ARTIFACT_DIR}}/terrain/terrain_config.json` — Turn 1 output: voronoi cells, mountains, rocks (the base terrain)
-- `{{ARTIFACT_DIR}}/outdoor_scene_graph.json` — world_span, node positions, edges with terrain descriptions
-- `{{ARTIFACT_DIR}}/regions.md` — geographic descriptions including water bodies
-- `{{ARTIFACT_DIR}}/story.md` — narrative context (which rivers/lakes exist and why)
-
-Focus on the **scene graph edges** for water-related spatial relationships (e.g., "river flows between X and Y", "lake at the foot of Z") and **regions.md** for water body character.
-
----
-
-## Coordinate Mapping Reminder
-
-- Terrain pipe `x` = scene_graph `position.x` (East-West)
-- Terrain pipe `y` = scene_graph `position.z` (North-South)
-- Terrain pipe `z` (height) = scene_graph `position.y` (elevation)
-- `world_span.width_m` → terrain x extent
-- `world_span.height_m` → terrain y extent
+- `{{ARTIFACT_DIR}}/terrain/terrain_config.json` — Turn 1 terrain configuration
+- `{{ARTIFACT_DIR}}/terrain/terrain_baked.npy` — Pre-computed heightmap (float32, shape from metadata)
+- `{{ARTIFACT_DIR}}/terrain/metadata.json` — Resolution, world_size, biome_names, height_range
+- `{{ARTIFACT_DIR}}/outdoor_scene_graph.json` — World span, nodes (landmarks with terrain_types), edges
+- `{{ARTIFACT_DIR}}/regions.md` — Geographic descriptions of each region
 
 ---
 
 ## Procedure
 
-### Step 0: Load Turn 1 Config & Query Current Heightmap
+### Step 1: Load Heightmap
+
+Use the pre-baked heightmap from Turn 1 (avoids expensive SDF re-query):
 
 ```python
-import sys, os, json, numpy as np
+import numpy as np
+import json
+from pathlib import Path
+
+ARTIFACT_DIR = Path("{{ARTIFACT_DIR}}")
+TERRAIN_DIR = ARTIFACT_DIR / "terrain"
+
+# Load metadata
+meta = json.load(open(TERRAIN_DIR / "metadata.json"))
+resolution = meta["resolution"]  # [width, height] in pixels
+world_size = meta["world_size_m"]  # [width_m, height_m]
+cell_size = meta["cell_size_m"]
+
+# Load heightmap
+heightmap = np.load(TERRAIN_DIR / "terrain_baked.npy")  # shape: (H, W), float32
+# heightmap[row, col] = elevation in meters; NaN where no surface
+print(f"Heightmap: {heightmap.shape}, range [{np.nanmin(heightmap):.1f}, {np.nanmax(heightmap):.1f}] m")
+```
+
+If `terrain_baked.npy` does not exist, fall back to querying the SDF pipeline:
+
+```python
+import sys, os
 sys.path.insert(0, '{{TERRAIN_PIPE_ROOT}}')
 os.chdir('{{TERRAIN_PIPE_ROOT}}')
 os.environ['OPENCV_IO_ENABLE_OPENEXR'] = '1'
@@ -60,337 +56,370 @@ from infinigen.terrain.agent_terrain_config import AgentTerrainConfig
 from infinigen.terrain.agent_scene import agent_scene
 from infinigen.terrain.agent_query import query_heightmap_simple
 
-# Load Turn 1 config
-with open('{{ARTIFACT_DIR}}/terrain/terrain_config.json', 'r') as f:
-    config_dict = json.load(f)
-
-config = AgentTerrainConfig(config_dict)
-seed = config_dict.get("seed", 42)
-
-# Build elements (no water features yet)
-elements, subtract_elements, _, _ = agent_scene(
-    config, seed=seed,
-    on_the_fly_asset_folder='{{ARTIFACT_DIR}}/terrain/assets',
-    reused_asset_folder='',
-    device='cpu',
-)
-
-# Query full heightmap at moderate resolution
-x_min, x_max = config_dict["populated_bounds"][0], config_dict["populated_bounds"][1]
-y_min, y_max = config_dict["populated_bounds"][2], config_dict["populated_bounds"][3]
-z_min, z_max = config_dict["populated_bounds"][4], config_dict["populated_bounds"][5]
+config = AgentTerrainConfig(json.load(open(TERRAIN_DIR / "terrain_config.json")))
+elements, subtract_elements, _, _ = agent_scene(config, ...)
+bounds = tuple(config.populated_bounds[:4])  # x_min, x_max, y_min, y_max
+z_range = (config.populated_bounds[4], config.populated_bounds[5])
 
 heightmap = query_heightmap_simple(
     union_elements=list(elements.values()),
     subtract_elements=subtract_elements,
-    bounds=(x_min, x_max, y_min, y_max),
-    xy_resolution=64,
-    z_range=(z_min, z_max),
-    z_samples=256,
-)
-
-print(f"Terrain range: {np.nanmin(heightmap):.1f}m to {np.nanmax(heightmap):.1f}m")
-print(f"Mean elevation: {np.nanmean(heightmap):.1f}m")
-```
-
-Record the heightmap statistics. You need these to place water features at correct elevations.
-
----
-
-### Step 1: Plan Water Features
-
-Based on the scene graph, regions.md, and the queried heightmap, determine which water features to add.
-
-**Planning order: QUERY FIRST, DECIDE SECOND.** Do not propose parameters until you've queried the terrain height at the feature's intended location. The actual terrain shape from Turn 1 dictates where water can realistically flow.
-
-**For each water body described in the scene:**
-1. Identify its type (river, lake, lava river, lava lake, etc.)
-2. Determine its approximate path/location from the scene graph
-3. **Query the terrain height** at key positions along the intended path/center
-4. Based on actual terrain elevations, decide parameters (width, depth, waypoints, radius)
-5. Assign a unique `name` (e.g. `"sacred_river"`, `"volcanic_crater_lake"`)
-
-**Water feature types and their element mapping:**
-- River / Stream / Creek → `AgentRiver` (subtract element)
-- Lake / Pond / Reservoir → `AgentLake` (subtract element)
-- Lava river → `AgentRiver` with shallow depth + narrow width (carving only; lava surface is a visual effect)
-- Lava lake / Crater lake → `AgentLake` with shallow depth (carving only)
-- Waterfall → Two `AgentRiver` segments at different elevations with a gap (the fall itself is a visual element added later)
-- Hot spring / Geyser → Small `AgentLake` (radius 5-15m, depth 2-5m)
-
-**Key planning queries:**
-
-```python
-# Query elevation at specific points for water placement
-def query_elevation_at(x, y):
-    """Get terrain height at a single (x, y) point."""
-    margin = 5.0
-    hmap = query_heightmap_simple(
-        union_elements=list(elements.values()),
-        subtract_elements=subtract_elements,
-        bounds=(x - margin, x + margin, y - margin, y + margin),
-        xy_resolution=1,
-        z_range=(z_min, z_max),
-        z_samples=256,
-    )
-    val = hmap[0, 0]
-    return float(val) if not np.isnan(val) else 0.0
-
-# Query elevation along a path
-def query_elevation_along_path(waypoints):
-    """Get terrain height at each waypoint."""
-    elevations = []
-    for wp in waypoints:
-        elevations.append(query_elevation_at(wp[0], wp[1]))
-    return elevations
-```
-
----
-
-### Step 2: Add Water Features (Iteration Protocol)
-
-For **each** water feature, follow this strict protocol:
-
-#### Protocol: Think → Propose → Query → Verify → Adjust (max 2 loops)
-
-**Loop iteration:**
-
-1. **Think**: What should this water feature achieve? Where does it flow/sit? What elevation did the Step 1 query reveal at this location?
-
-2. **Propose**: Choose specific parameters:
-   - River: `name`, `waypoints`, `width`, `depth`, `elevation` (per-waypoint terrain Z from query), `noise_scale`, `noise_freq`, `max_segment_length`, `segment_overlap`, `grid_resolution`
-   - Lake: `name`, `center`, `radius`, `depth`, `water_level` (terrain Z at center from query), `noise_scale`, `noise_freq`, `shore_noise_amplitude`, `grid_resolution`
-   - Set `elevation`/`water_level` to `null` to let the system auto-query (recommended when you trust the terrain is correct at that point)
-
-3. **Query**: Add the feature to the config and query heightmap in the feature's region:
-
-```python
-# For a river: add to features list
-river_feature = {
-    "type": "river",
-    "name": "sacred_river",  # unique name for traceability
-    "waypoints": [[x0, y0], [x1, y1], ...],
-    "width": 15,
-    "depth": 4,
-    "elevation": [elev0, elev1, ...],  # queried terrain heights (or null for auto-query)
-    "noise_scale": 0.3,
-    "noise_freq": 0.02,
-    "max_segment_length": 150.0,
-    "segment_overlap": 15.0,
-    "grid_resolution": 128,
-    "smoothness": 0.5,
-}
-config_dict["features"].append(river_feature)
-
-# Rebuild elements with the new feature
-config = AgentTerrainConfig(config_dict)
-elements, subtract_elements, _, _ = agent_scene(
-    config, seed=seed,
-    on_the_fly_asset_folder='{{ARTIFACT_DIR}}/terrain/assets',
-    reused_asset_folder='',
-    device='cpu',
-)
-
-# Query local region around the feature
-local_bounds = (feat_x_min, feat_x_max, feat_y_min, feat_y_max)
-local_hmap = query_heightmap_simple(
-    union_elements=list(elements.values()),
-    subtract_elements=subtract_elements,
-    bounds=local_bounds,
-    xy_resolution=32,
-    z_range=(z_min, z_max),
-    z_samples=256,
+    bounds=bounds,
+    xy_resolution=256,
+    z_range=z_range,
+    z_samples=512,
 )
 ```
 
-4. **Verify**: Check the result:
-   - River channel should be lower than surrounding terrain by roughly `depth` meters
-   - Lake basin center should be lower than the shore by roughly `depth` meters
-   - No unexpected artifacts (river flowing uphill, lake perched above terrain)
-   - Elevation at waypoints should match expected terrain slope (water flows downhill)
-   - River elevation must decrease monotonically from source to mouth (enforce downhill flow)
-
-5. **Adjust** (if needed, max 2 iterations):
-   - If river is too shallow: increase `depth`
-   - If river doesn't follow terrain slope: adjust `elevation` values to enforce monotonic decrease
-   - If lake doesn't carve deep enough: increase `depth` or adjust `water_level`
-   - If features intersect badly: adjust waypoints to avoid overlap
-   - If the carve is invisible (elevation mismatch): re-query terrain at waypoints and use actual values
-
-**Critical notes on elevation:**
-- `elevation` for rivers is **auto-queried from terrain** if set to `null` — but you should still verify the result makes physical sense (water flows downhill)
-- If you set `elevation` explicitly, it must match the terrain surface at each waypoint (otherwise the carve won't be visible or will float above/below terrain)
-- `water_level` for lakes is **auto-queried from terrain** if set to `null` — the carve anchors to the terrain surface at the lake center
-- For rivers on elevated terrain (e.g., `height_offset=200m`), the elevation values will be ~200m — this is correct, the carve is relative to that surface
-- **Monotonic enforcement**: After querying terrain heights at river waypoints, if the values don't decrease monotonically from source to mouth, manually adjust them to enforce downhill flow (e.g. interpolate linearly between source and mouth elevation, or use `min(queried_elev, prev_waypoint_elev - small_drop)`)
-- **Recommended approach**: Set `elevation: null` for the first iteration (auto-query), verify the result, and only set explicit values in the adjustment loop if the auto-queried values produce problems
-
 ---
 
-### Step 3: Add Water Surface Meshes
+### Step 2: Compute Hydrology Derivatives
 
-After all terrain carving is verified, add the `water_bodies` section for transparent water surface rendering:
-
-```python
-# Build water_bodies from the verified river/lake features
-water_bodies = {"rivers": [], "lakes": []}
-
-for feat in config_dict["features"]:
-    if feat["type"] == "river":
-        water_bodies["rivers"].append({
-            "name": feat.get("name", f"river_{len(water_bodies['rivers'])}"),
-            "waypoints": feat["waypoints"],
-            "width": feat["width"],
-            "water_depth": 0.3,  # water surface sits 0.3m below terrain edge
-            "noise_amplitude": 0.05,
-            "noise_frequency": 0.02,
-        })
-    elif feat["type"] == "lake":
-        # Query actual water_level if it was auto-computed
-        center = feat["center"]
-        wl = feat.get("water_level")
-        if wl is None:
-            wl = query_elevation_at(center[0], center[1])
-        water_bodies["lakes"].append({
-            "name": feat.get("name", f"lake_{len(water_bodies['lakes'])}"),
-            "center": feat["center"],
-            "water_level": wl,
-            "radius": feat.get("radius", 50),
-            "shore_noise_freq": feat.get("shore_noise_freq", 0.03),
-            "shore_noise_amplitude": feat.get("shore_noise_amplitude", 0.15),
-            "surface_noise_amplitude": 0.1,
-            "surface_noise_frequency": 0.01,
-        })
-
-config_dict["water_bodies"] = water_bodies
-```
-
----
-
-### Step 4: Final Validation
-
-After all features and water bodies are added, perform comprehensive checks:
+Call the terrain hydrology API (pre-implemented, tested algorithms):
 
 ```python
-# Rebuild with everything
-config = AgentTerrainConfig(config_dict)
-elements, subtract_elements, _, _ = agent_scene(
-    config, seed=seed,
-    on_the_fly_asset_folder='{{ARTIFACT_DIR}}/terrain/assets',
-    reused_asset_folder='',
-    device='cpu',
+import sys, os
+sys.path.insert(0, '{{TERRAIN_PIPE_ROOT}}')
+os.chdir('{{TERRAIN_PIPE_ROOT}}')
+
+from infinigen.terrain.agent_hydrology import compute_hydrology
+
+result = compute_hydrology(
+    heightmap,
+    cell_size=cell_size,
+    min_depression_depth=0.5,
+    min_depression_area_m2=100.0,
 )
 
-# Full heightmap query
-final_hmap = query_heightmap_simple(
-    union_elements=list(elements.values()),
-    subtract_elements=subtract_elements,
-    bounds=(x_min, x_max, y_min, y_max),
-    xy_resolution=64,
-    z_range=(z_min, z_max),
-    z_samples=256,
-)
+filled_heightmap = result.filled
+flow_direction = result.flow_direction
+flow_accumulation = result.flow_accumulation
+watershed_basins = result.watershed_basins
+depression_list = result.depressions  # list[Depression] with .id, .area_m2, .max_depth_m, .volume_m3, .centroid_pixel, .spill_level_m
+ridge_lines = result.ridge_lines
+
+print(f"Filled heightmap range: [{filled_heightmap.min():.1f}, {filled_heightmap.max():.1f}]")
+print(f"Depressions found: {len(depression_list)}")
+print(f"Max flow accumulation: {flow_accumulation.max():.0f}")
+print(f"Watershed basins: {watershed_basins.max()}")
 ```
 
-**Check conditions:**
-- River channels are visible as depressions in the terrain
-- River elevation decreases monotonically downstream (water flows downhill)
-- Lakes are concave depressions at their centers
-- No water features create impossible geometry (floating water, underground rivers)
-- Water surface elements exist for all visible water bodies
-- Terrain around water features remains intact (no unintended collateral damage)
+Save intermediate outputs for downstream use and debugging:
+```python
+np.save(TERRAIN_DIR / "filled_heightmap.npy", filled_heightmap)
+np.save(TERRAIN_DIR / "flow_direction.npy", flow_direction)
+np.save(TERRAIN_DIR / "flow_accumulation.npy", flow_accumulation)
+np.save(TERRAIN_DIR / "watershed_basins.npy", watershed_basins)
 
-If issues found, identify the problematic element and adjust (max 1 adjustment round).
+import json
+dep_dicts = [{"id": d.id, "area_m2": d.area_m2, "max_depth_m": d.max_depth_m,
+              "volume_m3": d.volume_m3, "centroid_pixel": list(d.centroid_pixel),
+              "spill_level_m": d.spill_level_m} for d in depression_list]
+json.dump(dep_dicts, open(TERRAIN_DIR / "depression_list.json", "w"), indent=2)
+```
 
 ---
 
-### Step 5: Export
+### Step 3: Water Density Decision
 
-1. Write the final config to `{{ARTIFACT_DIR}}/terrain/terrain_config.json`:
+Determine how much water the scene should have based on biome and narrative context.
+
+#### Biome Water Density Reference Table
+
+| Biome / World Type | water_coverage | river_threshold | lake_area_threshold_m2 | stream_density_per_km2 | has_ocean | liquid |
+|---|---|---|---|---|---|---|
+| Coastal/Maritime | 0.15–0.35 | top 5% accum | 2000 | 3–6 | likely | water |
+| Temperate Forest | 0.05–0.15 | top 3% accum | 5000 | 2–4 | no | water |
+| Alpine/Mountain | 0.03–0.08 | top 2% accum | 3000 | 1–3 | no | water |
+| Swamp/Marsh | 0.25–0.50 | top 8% accum | 1000 | 5–10 | no | water |
+| Volcanic | 0.02–0.10 | top 2% accum | 3000 | 0–2 | no | lava |
+| Desert/Arid | 0.00–0.03 | top 1% accum | 10000 | 0–1 | no | water |
+| Lovecraftian Coastal | 0.20–0.40 | top 5% accum | 2000 | 2–4 | yes | water |
+| Japanese Mountain | 0.05–0.12 | top 3% accum | 4000 | 3–5 | possible | water |
+| Dark Medieval Coastal | 0.15–0.30 | top 4% accum | 3000 | 2–4 | yes | water |
+
+#### Decision Process
+
+1. Read `outdoor_scene_graph.json` — check node `terrain_type` fields for water references (coastal, water, underwater, marsh, etc.)
+2. Read `regions.md` — look for mentions of rivers, lakes, ocean, flooding, tides
+3. Read `metadata.json` — check `biome_names` for water-associated biomes
+4. Cross-reference with the table above to set:
+   - `target_water_coverage`: float (fraction of total area)
+   - `flow_accumulation_threshold`: percentile of flow accumulation for river classification
+   - `lake_area_threshold_m2`: minimum depression area to count as a lake
+   - `stream_density_target`: streams per km²
+   - `has_ocean`: bool (if true, determine sea_level)
+   - `dominant_liquid`: "water" or "lava"
+
+---
+
+### Step 4: Water Topology Planning
+
+Execute in this strict order: Sea → Lakes → Rivers → Streams.
+
+#### 4a. Sea Placement
+
+If `has_ocean` is true:
+1. Determine `sea_level` from scene context (often 0.0, check node elevations for coastal nodes)
+2. Sea mask = all pixels where `heightmap < sea_level`
+3. Verify sea area is reasonable (5%–50% of map depending on biome)
+4. Record: `{"level": sea_level, "liquid_type": dominant_liquid, "area_m2": ...}`
+
+#### 4b. Lake Placement
+
+1. Filter `depression_list` by `area_m2 >= lake_area_threshold_m2`
+2. Exclude depressions that are already below sea level (those are part of the sea)
+3. For each qualifying depression:
+   - `water_level` = `spill_level` (the level at which it overflows)
+   - `liquid_type` = determined by local biome (check if near volcanic features → lava)
+   - Lake mask = all pixels in the depression where `heightmap < water_level`
+4. Sort by area (largest first), select top N lakes based on scene needs
+5. Record each lake with id, center, level, area, liquid_type
+
+#### 4c. River Routing
+
+1. Compute river threshold: `river_accum_min = np.percentile(flow_accumulation, 100 - river_percentile)`
+   where `river_percentile` comes from Step 3 (e.g., top 4% → percentile 96)
+2. River mask = `flow_accumulation >= river_accum_min`
+3. Trace river paths:
+   - Find connected components in river mask
+   - For each component, trace from highest point downstream following flow_direction
+   - Stop at sea level, lake, or map boundary
+4. **Monotone descent check**: for each river path, verify `heightmap[path[i+1]] <= heightmap[path[i]]`
+   - If violated, skip that segment or reroute along filled_heightmap gradient
+5. Determine river width: `width_m = base_width * log2(local_accumulation / river_accum_min + 1)`
+   - Typical base_width = 3–8m depending on scene scale
+6. Record each river with source, path (polyline in world coords), width, liquid_type
+
+#### 4d. Stream Generation
+
+1. Identify ridge pixels: watershed basin boundary pixels (where neighboring pixels have different basin IDs)
+2. For each target stream:
+   - Pick a random ridge pixel as source
+   - Follow steepest descent (flow_direction) until hitting a river or lake
+   - Record the path
+3. Control count: `target_streams = stream_density_target * total_area_km2`
+4. Distribute stream sources evenly across ridge lines (avoid clustering)
+5. Stream width: typically 1–3m (fixed or slightly varying)
+6. Record each stream with source, path, width, liquid_type
+
+---
+
+### Step 5: Validation & Density Check
+
+Write a validation script that:
 
 ```python
-# Update metadata
-config_dict["_metadata"]["pipeline_version"] = "stage6_turn2"
-config_dict["_metadata"]["notes"] = "Water body terrain generation — riverbeds and lakebeds carved into base terrain"
+# Compute actual water coverage
+total_pixels = (~np.isnan(heightmap)).sum()
+sea_pixels = (sea_mask).sum() if has_ocean else 0
+lake_pixels = sum(lake_mask.sum() for lake_mask in lake_masks)
+river_pixels = sum(estimate_river_area(r) for r in rivers)  # width * length / cell_size²
+stream_pixels = sum(estimate_stream_area(s) for s in streams)
 
-with open('{{ARTIFACT_DIR}}/terrain/terrain_config.json', 'w') as f:
-    json.dump(config_dict, f, indent=2)
+actual_coverage = (sea_pixels + lake_pixels + river_pixels + stream_pixels) / total_pixels
+
+print(f"Target coverage: {target_water_coverage:.3f}")
+print(f"Actual coverage: {actual_coverage:.3f}")
+print(f"  Sea: {sea_pixels/total_pixels:.3f}")
+print(f"  Lakes: {lake_pixels/total_pixels:.3f}")
+print(f"  Rivers: {river_pixels/total_pixels:.3f}")
+print(f"  Streams: {stream_pixels/total_pixels:.3f}")
+
+# Check if within tolerance
+tolerance = 0.5  # allow 50% deviation from target
+if abs(actual_coverage - target_water_coverage) / max(target_water_coverage, 0.01) > tolerance:
+    print("WARNING: Water coverage deviates significantly from target")
+    print("Adjusting thresholds...")
+    # If too little water: lower lake_area_threshold, lower river_percentile
+    # If too much water: raise thresholds
 ```
 
-2. Run the white-model export:
-
-```bash
-export LD_LIBRARY_PATH="$HOME/blender36/lib:/tmp/gcc-local/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH"
-~/blender36/blender --background --python {{TERRAIN_PIPE_ROOT}}/export_white_model.py -- {{ARTIFACT_DIR}}/terrain/terrain_config.json {{ARTIFACT_DIR}}/terrain/terrain_white_model_v2.blend
-```
-
-3. Verify the export completed successfully (check for "=== DONE ===" in output)
+Run the validation loop (max 3 iterations). Each iteration adjusts:
+- `lake_area_threshold_m2` (lower = more lakes)
+- `flow_accumulation_threshold` percentile (lower = more rivers)
+- `stream_density_target` (higher = more streams)
 
 ---
 
-### Step 6: Record Seeds
+### Step 6: Output
 
-Update the `_metadata` section:
+#### 6a. Water Topology JSON
+
+Save `{{ARTIFACT_DIR}}/terrain/water_topology.json`:
 
 ```json
 {
+  "sea": {
+    "level_m": 0.0,
+    "liquid_type": "water",
+    "area_m2": 125000.0
+  },
+  "lakes": [
+    {
+      "id": 0,
+      "name": "auto_lake_0",
+      "centroid_world": [x, y],
+      "water_level_m": 45.2,
+      "area_m2": 8500.0,
+      "max_depth_m": 12.3,
+      "liquid_type": "water"
+    }
+  ],
+  "rivers": [
+    {
+      "id": 0,
+      "name": "auto_river_0",
+      "source_world": [x, y],
+      "path_world": [[x,y], ...],
+      "avg_width_m": 8.0,
+      "length_m": 450.0,
+      "liquid_type": "water"
+    }
+  ],
+  "streams": [
+    {
+      "id": 0,
+      "source_world": [x, y],
+      "path_world": [[x,y], ...],
+      "width_m": 2.0,
+      "length_m": 180.0,
+      "liquid_type": "water"
+    }
+  ],
+  "density_stats": {
+    "target_water_coverage": 0.18,
+    "actual_water_coverage": 0.16,
+    "sea_fraction": 0.08,
+    "lake_fraction": 0.04,
+    "river_fraction": 0.03,
+    "stream_fraction": 0.01,
+    "lake_count": 3,
+    "river_count": 2,
+    "stream_count": 12
+  },
   "_metadata": {
-    "voronoi_seed": 42,
     "pipeline_version": "stage6_turn2",
-    "world_span": {"width_m": ..., "height_m": ...},
-    "populated_bounds": [...],
-    "water_features": {
-      "rivers": ["<name>: <n_waypoints> waypoints, width=<w>, depth=<d>"],
-      "lakes": ["<name>: center=(<x>,<y>), radius=<r>, depth=<d>"]
-    },
-    "notes": "Water body terrain generation — riverbeds and lakebeds carved into base terrain"
+    "heightmap_source": "terrain_baked.npy",
+    "resolution_pixels": [512, 366],
+    "cell_size_m": 3.28
   }
 }
 ```
 
+#### 6b. Water Mask Raster
+
+Save `{{ARTIFACT_DIR}}/terrain/water_mask.npy` (uint8, same shape as heightmap):
+- 0 = no water
+- 1 = sea
+- 2 = lake
+- 3 = river
+- 4 = stream
+
+#### 6c. Visualization
+
+Generate `{{ARTIFACT_DIR}}/terrain/water_system_visualization.png`:
+
+```python
+import matplotlib.pyplot as plt
+import matplotlib.colors as mcolors
+
+fig, ax = plt.subplots(1, 1, figsize=(14, 10))
+
+# Terrain background (hillshade or elevation colormap)
+from matplotlib.colors import LightSource
+ls = LightSource(azdeg=315, altdeg=45)
+hillshade = ls.hillshade(heightmap, vert_exag=2, dx=cell_size, dy=cell_size)
+ax.imshow(hillshade, cmap='gray', alpha=0.7)
+
+# Overlay elevation color
+terrain_rgba = plt.cm.terrain(plt.Normalize(vmin=np.nanmin(heightmap), vmax=np.nanmax(heightmap))(heightmap))
+ax.imshow(terrain_rgba, alpha=0.4)
+
+# Water overlays
+colors = {1: '#001133', 2: '#0044aa', 3: '#00aaff', 4: '#88ddff'}
+for val, color in colors.items():
+    mask = (water_mask == val)
+    overlay = np.zeros((*heightmap.shape, 4))
+    r, g, b = mcolors.to_rgb(color)
+    overlay[mask] = [r, g, b, 0.7]
+    ax.imshow(overlay)
+
+# Ridge lines (thin red)
+ridge_mask = compute_ridge_mask(watershed_basins)
+ridge_overlay = np.zeros((*heightmap.shape, 4))
+ridge_overlay[ridge_mask] = [1, 0, 0, 0.3]
+ax.imshow(ridge_overlay)
+
+# Labels
+ax.set_title(f"Water System — {len(lakes)} lakes, {len(rivers)} rivers, {len(streams)} streams")
+ax.set_xlabel(f"X (cell_size={cell_size:.1f}m)")
+ax.set_ylabel(f"Y")
+
+# Legend
+from matplotlib.patches import Patch
+legend_elements = [
+    Patch(facecolor='#001133', label='Sea'),
+    Patch(facecolor='#0044aa', label='Lake'),
+    Patch(facecolor='#00aaff', label='River'),
+    Patch(facecolor='#88ddff', label='Stream'),
+    Patch(facecolor='red', alpha=0.3, label='Ridge Line'),
+]
+ax.legend(handles=legend_elements, loc='upper right')
+
+plt.tight_layout()
+plt.savefig(TERRAIN_DIR / "water_system_visualization.png", dpi=150)
+print(f"Saved visualization to {TERRAIN_DIR / 'water_system_visualization.png'}")
+```
+
 ---
 
-## Element Reference (Quick)
+## Coordinate Mapping Reminder
 
-### AgentRiver (subtract)
+Heightmap pixel `[row, col]` maps to world coordinates:
+- `world_x = col * cell_size + x_offset` (East-West)
+- `world_y = row * cell_size + y_offset` (North-South, terrain pipe Y)
 
-Carves channel via pre-baked occupancy grid (128³ SDF volume per segment). Long rivers are split into segments automatically.
+Where offsets come from the scene graph world span and landmark positions. Check `metadata.json` for the exact mapping used in Turn 1.
 
-| Parameter | Type | Key Notes |
-|-----------|------|-----------|
-| `waypoints` | [[x,y], ...] | Min 2 points. River centerline. |
-| `width` | float or [float, ...] | Per-waypoint. Widens downstream. |
-| `depth` | float or [float, ...] | Per-waypoint. Deeper downstream. |
-| `elevation` | float, [float,...], or null | Per-waypoint terrain Z. **null = auto-query** (recommended). |
-| `noise_scale` | float (0.3) | Perlin noise amplitude on channel surface. |
-| `noise_freq` | float (0.02) | Perlin noise frequency. |
-| `max_segment_length` | float (150.0) | Max arc-length per grid segment (meters). |
-| `segment_overlap` | float (15.0) | Overlap between adjacent segments (meters). |
-| `grid_resolution` | int (128) | Voxel grid resolution N (N³ per segment). |
+When outputting `path_world` in the topology JSON, convert pixel coordinates back to world meters.
 
-### AgentLake (subtract)
+---
 
-Carves basin via pre-baked occupancy grid (128³ SDF volume). Bowl shape with shore noise.
+## Special Cases
 
-| Parameter | Type | Key Notes |
-|-----------|------|-----------|
-| `center` | [x, y] | Lake center in world coords. |
-| `radius` | float or [rx, ry] | Elliptical if list. |
-| `depth` | float (8) | Max depth at center. |
-| `water_level` | float or null | Terrain Z at center. **null = auto-query** (recommended). |
-| `noise_scale` | float (0.3) | Perlin noise amplitude on basin surface. |
-| `noise_freq` | float (0.02) | Perlin noise frequency. |
-| `shore_noise_amplitude` | float (0.15) | Shoreline irregularity (fraction of radius). |
-| `grid_resolution` | int (128) | Voxel grid resolution N (N³). |
+### Lava Rivers / Lava Lakes
+
+If the scene involves volcanic terrain (check `terrain_type` = "volcanic", biome contains "volcanic", or regions.md mentions lava/magma):
+- Set `liquid_type = "lava"` for water bodies in volcanic areas
+- Lava lakes form in volcanic craters (check instruction.json for crater features)
+- Lava rivers flow from volcanic vents downhill
+- Lava has higher viscosity — rivers are wider but shorter
+
+### Ocean/Coastal Scenes
+
+If the scene is coastal:
+- Sea level is typically 0.0m (check instruction.json `water_bodies` section)
+- Coastal areas below sea level are submerged
+- Rivers flow INTO the sea (downstream direction check)
+- Tidal flats exist in the narrow band around sea level
+
+### Underground Water
+
+If nodes have `terrain_type = "underwater_ruins"` or similar:
+- These represent submerged areas
+- They should appear as deep ocean or lake areas in the topology
+- Their depth = sea_level - terrain_elevation at that point
 
 ---
 
 ## Success Criteria
 
-- `terrain/terrain_config.json` is valid JSON with `features` containing river/lake entries and `water_bodies` section
-- `terrain/terrain_white_model_v2.blend` exists and is >1MB
-- River channels are visible depressions that flow downhill
-- Lake basins are concave depressions at correct elevations
-- Water surface elements (transparent) align with the carved terrain
-- No impossible geometry (water floating above terrain, rivers flowing uphill)
-- All seeds and parameters are recorded in `_metadata`
+1. `terrain/water_topology.json` exists and is valid JSON with all required fields
+2. `terrain/water_mask.npy` exists with correct shape and dtype (uint8)
+3. `terrain/water_system_visualization.png` exists and shows intelligible water layout
+4. Water coverage is within 50% of biome target (or justification provided)
+5. All rivers flow monotonically downhill (no uphill segments)
+6. No rivers/streams start below sea level
+7. Lakes have positive depth and area above threshold
+8. Hydrology derivative files saved (filled_heightmap, flow_direction, flow_accumulation, etc.)

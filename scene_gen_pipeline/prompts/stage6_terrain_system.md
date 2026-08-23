@@ -20,7 +20,6 @@ The Infinigen terrain pipe uses:
 
 **Mapping rules**:
 - Terrain feature `center = [x, y]` corresponds to scene_graph `[position.x, position.z]`
-- River `waypoints = [[x, y], ...]` corresponds to `[[position.x, position.z], ...]`
 - Voronoi cell `world_pos = (x, y)` corresponds to `(scene_graph.x, scene_graph.z)`
 - Height/elevation in terrain output corresponds to scene_graph `position.y`
 
@@ -51,7 +50,7 @@ os.environ['OPENCV_IO_ENABLE_OPENEXR'] = '1'
 The Agent terrain element shared libraries (`agent_*.so`) must exist before use. Check first:
 
 ```bash
-ls {{TERRAIN_PIPE_ROOT}}/infinigen/terrain/lib/cpu/elements/agent_river.so
+ls {{TERRAIN_PIPE_ROOT}}/infinigen/terrain/lib/cpu/elements/agent_mountain.so
 ```
 
 If they don't exist, set up the compiler and compile:
@@ -71,7 +70,7 @@ GXX="/tmp/gcc-local/usr/bin/x86_64-linux-gnu-g++-14"
 INCLUDES="-I/tmp/gcc-local/usr/include/c++/14 -I/tmp/gcc-local/usr/include/x86_64-linux-gnu/c++/14 -I/tmp/gcc-local/usr/include/c++/14/x86_64-linux-gnu"
 
 cd {{TERRAIN_PIPE_ROOT}}/infinigen/terrain
-for element in agent_river agent_lake agent_mountain agent_voronoi_rocks agent_warped_rocks agent_upsidedown_mountains agent_water_river agent_water_lake; do
+for element in agent_mountain agent_voronoi_rocks agent_warped_rocks agent_upsidedown_mountains; do
     $GXX -O3 -c -fpic -fopenmp $INCLUDES -o lib/cpu/elements/${element}.o source/cpu/elements/${element}.cpp
     $GXX -O3 -shared -fopenmp -L/tmp/gcc-local/usr/lib/x86_64-linux-gnu -o lib/cpu/elements/${element}.so lib/cpu/elements/${element}.o -lgomp
     cp lib/cpu/elements/${element}.so lib/cpu/elements/${element}_1.so
@@ -153,6 +152,53 @@ samples = query_terrain_heightmap(
 # Returns: list[HeightSample(x, y, z, surface="upper"/"lower", element_name)]
 ```
 
+### Hydrology Analysis
+
+```python
+from infinigen.terrain.agent_hydrology import compute_hydrology, HydrologyResult
+
+# Full hydrology analysis from a heightmap
+result = compute_hydrology(
+    heightmap,           # float32 (H, W) from query_heightmap_simple or terrain_baked.npy
+    cell_size=3.28,      # meters per pixel
+    min_depression_depth=0.5,
+    min_depression_area_m2=100.0,
+)
+# result.filled            — depression-free heightmap
+# result.flow_direction    — D8 encoded uint8
+# result.flow_accumulation — upstream pixel count
+# result.depressions       — list[Depression] with area, depth, volume, spill_level
+# result.watershed_basins  — int32 basin assignment
+# result.ridge_lines       — bool mask of watershed boundaries
+```
+
+### Terrain Derivative Maps
+
+```python
+from infinigen.terrain.agent_terrain_maps import compute_terrain_derivatives, TerrainDerivatives
+
+result = compute_terrain_derivatives(
+    heightmap,           # float32 (H, W) from query_heightmap_simple or terrain_baked.npy
+    cell_size=3.28,      # meters per pixel
+    sun_azimuth_deg=180, # south-facing sun (0=N, 90=E, 180=S, 270=W)
+    sun_elevation_deg=45,
+    roughness_radius=3,  # half-window for roughness (7×7 pixels)
+    erosion_iterations=50000,
+    occlusion_directions=8,
+    occlusion_distance=32,
+)
+# result.slope_deg       — slope in degrees [0, 90]
+# result.altitude_norm   — [0,1] normalized elevation
+# result.curvature       — signed mean curvature (+ convex, - concave)
+# result.roughness       — [0,1] local height variance
+# result.solar_exposure  — [0,1] accumulated sun exposure
+# result.peak_mask       — bool local maxima
+# result.wear_map        — [0,1] hydraulic erosion intensity
+# result.sediment_map    — [0,1] deposition from erosion
+# result.occlusion       — [0,1] heightmap-based AO (1=exposed, 0=occluded)
+# result.normals         — (H,W,3) surface normals (x=east, y=north, z=up)
+```
+
 ---
 
 ## Voronoi Tile System
@@ -223,7 +269,6 @@ Examples:
 2. **Mountains** (type: `"mountain"`) — union with terrain
 3. **UpsidedownMountains** (type: `"upsidedown_mountains"`) — floating formations
 4. **Rocks** (type: `"voronoi_rocks"`, `"warped_rocks"`) — surface detail
-5. **River/Lake** (type: `"river"`, `"lake"`) — subtracted from terrain
 
 ### Mountain Profiles
 
@@ -246,14 +291,6 @@ Formula: `base_elevation` = `height_offset` of the nearest Voronoi cell to the m
 Key params: `floating_height`, `frequency`, `randomness`, `base_elevation`, `mask`, `mask_bounds`, `mask_mode`
 
 **`base_elevation`**: Same logic as mountains — set to the local `height_offset` so the floating formation appears at the correct altitude.
-
-### River
-
-Key params: `waypoints` (polyline), `width` (float or list), `depth` (float or list), `noise_scale`, `noise_freq`, `max_segment_length`, `segment_overlap`, `grid_resolution`, `enable_erosion`
-
-### Lake
-
-Key params: `center`, `radius` (float or [rx,ry]), `depth`, `noise_scale`, `noise_freq`, `shore_noise_amplitude`, `grid_resolution`
 
 ### VoronoiRocks / WarpedRocks
 
@@ -314,8 +351,7 @@ Optional flag: `--subdivisions N` (default 64, higher = finer mesh but slower)
   ],
   "features": [
     {"type": "mountain", "center": [x, y], ...},
-    {"type": "voronoi_rocks", ...},
-    {"type": "river", "waypoints": [[x,y],...], ...}
+    {"type": "voronoi_rocks", ...}
   ]
 }
 ```
